@@ -1,0 +1,160 @@
+table 'Fact Readmissions'
+	lineageTag: 6adb545f-60da-5dd8-922c-ef6fee5c2861
+
+	measure 'Index Discharges' = COALESCE(COUNTROWS('Fact Readmissions'), 0)
+		formatString: #,0
+		displayFolder: Readmission outcomes
+		lineageTag: 61685100-0e12-5db7-8b09-ca282ed309b2
+
+	measure 'Mean Length of Stay Days' = AVERAGE('Fact Readmissions'[length_of_stay_days])
+		formatString: #,0.00
+		displayFolder: Length of stay and throughput
+		lineageTag: 6bf9768e-24a9-5ab2-9fd1-758ccd8364d6
+
+	measure 'Median Length of Stay Days' = MEDIAN('Fact Readmissions'[length_of_stay_days])
+		formatString: #,0.00
+		displayFolder: Length of stay and throughput
+		lineageTag: 93327657-1ef2-53ee-9f3e-410619f33e68
+
+	measure 'Discharges per 100 Staffed Bed Days' = IF(NOT ISFILTERED('Dim Bed Service'), DIVIDE(100 * [Index Discharges], [Staffed Bed Days]))
+		formatString: #,0.00
+		displayFolder: Length of stay and throughput
+		lineageTag: 0c17e048-1497-58e6-a16e-8212e5be6ae0
+
+	measure 'Eligible 7D Discharges' = CALCULATE([Index Discharges], KEEPFILTERS('Fact Readmissions'[eligible_7d] = TRUE()))
+		formatString: #,0
+		displayFolder: Readmission outcomes
+		lineageTag: d3b05401-6f8f-5147-98d6-3c5619ff7175
+
+	measure 'Eligible 30D Discharges' = CALCULATE([Index Discharges], KEEPFILTERS('Fact Readmissions'[eligible_30d] = TRUE()))
+		formatString: #,0
+		displayFolder: Readmission outcomes
+		lineageTag: 54c09062-71a7-5b6d-be66-59436ebe6bf6
+
+	measure 'Unplanned 7D Readmissions' = CALCULATE([Eligible 7D Discharges], KEEPFILTERS('Fact Readmissions'[readmitted_7d] = TRUE()))
+		formatString: #,0
+		displayFolder: Readmission outcomes
+		lineageTag: e90d6705-3dac-5ff5-bff0-6b165150ce91
+
+	measure 'Unplanned 30D Readmissions' = CALCULATE([Eligible 30D Discharges], KEEPFILTERS('Fact Readmissions'[readmitted_30d] = TRUE()))
+		formatString: #,0
+		displayFolder: Readmission outcomes
+		lineageTag: 07a0db0d-9500-5d16-a7c9-75e73350102c
+
+	measure 'Unplanned 7D Readmission Rate' = DIVIDE([Unplanned 7D Readmissions], [Eligible 7D Discharges])
+		formatString: 0.00%
+		displayFolder: Readmission outcomes
+		lineageTag: 5ab008e0-fb6a-5a00-90d6-28f49672d3b0
+
+	measure 'Unplanned 30D Readmission Rate' = DIVIDE([Unplanned 30D Readmissions], [Eligible 30D Discharges])
+		formatString: 0.00%
+		displayFolder: Readmission outcomes
+		lineageTag: 96c34af6-3877-59de-9a6f-b0599de6fa84
+
+	measure 'Diagnosis 7D Readmission Rate' = IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), [Unplanned 7D Readmission Rate])
+		formatString: 0.00%
+		displayFolder: Readmission outcomes
+		lineageTag: f17b98ac-ac24-535e-8186-c09f2476f9e7
+
+	measure 'Diagnosis 30D Readmission Rate' = IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), [Unplanned 30D Readmission Rate])
+		formatString: 0.00%
+		displayFolder: Readmission outcomes
+		lineageTag: aaaf8443-507b-5970-a572-1ae280c65218
+
+	column admission_id
+		dataType: string
+		isHidden
+		lineageTag: 533ef818-a415-57ca-a80c-64c441e2e416
+		summarizeBy: none
+		sourceColumn: admission_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 788792b6-d219-54b4-9f9f-e3825cd67388
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: 174f8572-a3d8-5641-b9c8-109b050dfa3c
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: 7d619caa-d69a-5a1b-a8b4-fcd43664b4db
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: 3afc71bd-bd25-5e4f-967f-bc83f2b2e5c1
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 8bb32910-b2c1-5eb3-ba28-b45963549c3a
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column age_band
+		dataType: string
+		lineageTag: 9e377c49-31df-59ba-ae41-d221713359a1
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column acuity
+		dataType: string
+		lineageTag: c0e466c2-ee71-5417-b5a1-f87925e2fed5
+		summarizeBy: none
+		sourceColumn: acuity
+
+	column length_of_stay_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f4640af4-b1de-514f-96cf-9fd3103967b0
+		summarizeBy: none
+		sourceColumn: length_of_stay_days
+
+	column eligible_7d
+		dataType: boolean
+		lineageTag: 80d8b1ae-4ffe-5ef4-930f-7f9066040273
+		summarizeBy: none
+		sourceColumn: eligible_7d
+
+	column eligible_30d
+		dataType: boolean
+		lineageTag: 9bb9874e-52ee-5960-98b8-c4c754671729
+		summarizeBy: none
+		sourceColumn: eligible_30d
+
+	column readmitted_7d
+		dataType: boolean
+		lineageTag: 74590336-d690-5839-9d35-6d6a7e446bf8
+		summarizeBy: none
+		sourceColumn: readmitted_7d
+
+	column readmitted_30d
+		dataType: boolean
+		lineageTag: e0d99bad-442f-5c98-98a2-ed6fc50e5547
+		summarizeBy: none
+		sourceColumn: readmitted_30d
+
+	partition 'Fact Readmissions' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_readmissions", {
+				    {"admission_id", type text}, {"event_date", type date}, {"patient_id", type text}, {"department_id", type text}, {"doctor_id", type text},
+				    {"diagnosis_code", type text}, {"age_band", type text}, {"acuity", type text}, {"length_of_stay_days", type number},
+				    {"eligible_7d", type logical}, {"eligible_30d", type logical}, {"readmitted_7d", type logical}, {"readmitted_30d", type logical}
+				})
+

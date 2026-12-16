@@ -1,0 +1,20 @@
+table 'Dim Diagnosis'
+	lineageTag: cfaf7d22-333c-5707-87a6-1e93a0cb707d
+
+	column diagnosis_code
+		dataType: string
+		isKey
+		lineageTag: 64a5ee33-3172-5256-ae9e-203a1ea30c21
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column diagnosis_name
+		dataType: string
+		lineageTag: 472bb401-a9bd-517b-b7a4-b98623d175cf
+		summarizeBy: none
+		sourceColumn: diagnosis_name
+
+	partition 'Dim Diagnosis' = m
+		mode: import
+		source = fxMedInsightView("dim_diagnosis", {{"diagnosis_code", type text}, {"diagnosis_name", type text}})
+

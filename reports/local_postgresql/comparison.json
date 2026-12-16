@@ -1,0 +1,301 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-15T09:48:48.203555+00:00",
+  "local_server": {
+    "database": "medinsight",
+    "version": "19.0",
+    "port": 5432
+  },
+  "comparison_snapshot": "medinsight_test_powerbi",
+  "table_rows_after_tests": {
+    "patients": 10000,
+    "departments": 8,
+    "doctors": 100,
+    "beds": 250,
+    "admissions": 15000,
+    "appointments": 49500,
+    "bed_allocations": 15000,
+    "billing": 15000,
+    "feedback": 8000,
+    "bed_designations": 250,
+    "diagnoses": 16,
+    "admission_diagnoses": 15000,
+    "revenue_recognition": 15000
+  },
+  "total_rows_after_tests": 143124,
+  "validated_constraints_by_type": {
+    "f": 17,
+    "c": 50,
+    "u": 6,
+    "p": 13,
+    "x": 4,
+    "n": 73
+  },
+  "unvalidated_constraints": 0,
+  "core_indexes": 34,
+  "power_bi_view_names": [
+    "dim_bed_service",
+    "dim_date",
+    "dim_department",
+    "dim_diagnosis",
+    "dim_doctor",
+    "dim_patient",
+    "fact_admissions",
+    "fact_appointments",
+    "fact_bed_days",
+    "fact_billing",
+    "fact_feedback",
+    "fact_readmissions",
+    "fact_revenue",
+    "model_status"
+  ],
+  "integrity_exception_counts_after_tests": {
+    "admissions_missing_allocation_or_bill": 0,
+    "allocation_department_or_timestamp_mismatch": 0,
+    "overlap_or_insufficient_bed_turnover": 0,
+    "billing_or_feedback_at_or_before_discharge": 0,
+    "overlapping_inpatient_and_outpatient_encounters": 0
+  },
+  "etl": {
+    "initial_core_writes": 112858,
+    "initial_model_writes": 30266,
+    "repeat_core_writes": 0,
+    "repeat_model_writes": 0,
+    "source_digests_matching_isolated": 13
+  },
+  "sql_query_results": {
+    "A01_monthly_admissions": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A02_yearly_admissions": {
+      "rows": 2,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A03_seasonal_demand": {
+      "rows": 4,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A04_admission_demographics": {
+      "rows": 18,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A05_admission_mix_by_month": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A06_same_month_growth": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "A07_admissions_by_weekday": {
+      "rows": 7,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B01_daily_hospital_occupancy": {
+      "rows": 731,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B02_monthly_department_occupancy": {
+      "rows": 192,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B03_length_of_stay_by_service": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B04_department_capacity_headroom": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B05_monthly_hospital_occupancy": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B06_bed_turnover": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "B07_icu_coverage": {
+      "rows": 1,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W01_admission_wait_by_department": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W02_monthly_outpatient_wait": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W03_peak_admission_arrival_hours": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W04_peak_outpatient_hours": {
+      "rows": 9,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W05_cancellation_and_no_show_by_department": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W06_no_shows_by_channel_and_lead_time": {
+      "rows": 12,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "W07_department_weekend_delays": {
+      "rows": 16,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D01_department_monthly_scorecard": {
+      "rows": 192,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D02_department_patient_reach": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D03_doctor_workloads": {
+      "rows": 100,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D04_department_throughput_and_los": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D05_department_treatment_cost_by_acuity": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D06_department_satisfaction": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "D07_satisfaction_by_admission_wait": {
+      "rows": 4,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R01_unplanned_readmission_overall": {
+      "rows": 2,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R02_readmission_by_discharge_month": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R03_readmission_by_department_and_acuity": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R04_readmission_demographics": {
+      "rows": 18,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R05_readmission_by_length_of_stay": {
+      "rows": 5,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R06_time_to_first_unplanned_return": {
+      "rows": 4,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "R07_diagnosis_coverage": {
+      "rows": 16,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F01_monthly_billed_charges": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F02_yearly_billing_mix": {
+      "rows": 2,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F03_treatment_charges_by_department": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F04_insurance_coverage_by_payer": {
+      "rows": 3,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F05_open_patient_balances": {
+      "rows": 9,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F06_department_billing_concentration": {
+      "rows": 8,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F07_open_balances_by_bill_age": {
+      "rows": 4,
+      "matched_row_count": true,
+      "byte_identical": true
+    },
+    "F08_modeled_recognized_revenue": {
+      "rows": 24,
+      "matched_row_count": true,
+      "byte_identical": true
+    }
+  },
+  "sql_analytics_integrity_checks_passed": 17,
+  "execution_plans": 6,
+  "kpi_checks_matched_isolated": 47,
+  "power_bi_reference_exports_byte_identical": {
+    "power_bi_monthly_reference.csv": true,
+    "power_bi_department_reference.csv": true
+  },
+  "tests": {
+    "passed": 34,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "local_postgresql_integration": [
+      "test_postgresql_copy_repeat_validation_and_rollback",
+      "test_readmission_horizon_boundaries_and_intervening_elective_visit"
+    ],
+    "post_test_snapshot_matched": true
+  }
+}

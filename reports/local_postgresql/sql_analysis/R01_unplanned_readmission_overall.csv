@@ -1,0 +1,3 @@
+horizon_days,index_discharges,eligible_discharges,right_censored_discharges,unplanned_readmissions,readmission_pct
+7,14775,14578,197,457,3.13
+30,14775,14001,774,1459,10.42

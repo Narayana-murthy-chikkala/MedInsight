@@ -1,0 +1,281 @@
+// Run after the 14 Import tables have been refreshed. The first result set has 47 checks.
+// For grouped checks, Expected and Actual are key counts. The next three result sets show the values by key.
+// Currency checks labeled cents use integer cents. Growth and occupancy decimals are ratios.
+DEFINE
+    VAR MonthlyExpected =
+        DATATABLE("MonthKey", INTEGER, "MoMGrowthExpected", DOUBLE, "YoYGrowthExpected", DOUBLE, "RollingAdmissionsExpected", DOUBLE, "OccupancyExpected", DOUBLE, "RecognitionUSDExpected", DOUBLE, {
+            { 202401, BLANK(), BLANK(), BLANK(), 0.5965313620071685, 6428113.95 },
+            { 202402, -0.05446927374301676, BLANK(), BLANK(), 0.7825522988505748, 9141192.17 },
+            { 202403, -0.03840472673559823, BLANK(), 681.3333333333334, 0.6868879928315412, 9287487.9 },
+            { 202404, -0.1152073732718894, BLANK(), 634.6666666666666, 0.6609762962962963, 8066553.57 },
+            { 202405, -0.07291666666666667, BLANK(), 587.0, 0.5783333333333334, 8005295.92 },
+            { 202406, -0.14794007490636704, BLANK(), 521.6666666666666, 0.5320812962962963, 6442371.33 },
+            { 202407, 0.03076923076923077, BLANK(), 486.0, 0.4882481182795699, 6573032.9 },
+            { 202408, 0.11727078891257996, BLANK(), 482.6666666666667, 0.5193851254480287, 6653554.12 },
+            { 202409, 0.0, BLANK(), 505.6666666666667, 0.5602762037037037, 6784687.82 },
+            { 202410, 0.21564885496183206, BLANK(), 561.6666666666666, 0.6753353942652329, 8612667.41 },
+            { 202411, 0.0031397174254317113, BLANK(), 600.0, 0.6884112037037037, 8044024.86 },
+            { 202412, 0.30203442879499215, BLANK(), 702.6666666666666, 0.8207854838709677, 10773561.46 },
+            { 202501, -0.09735576923076923, 0.04888268156424581, 740.6666666666666, 0.8185750896057348, 10331376.8 },
+            { 202502, -0.045272969374167776, 0.059084194977843424, 766.6666666666666, 0.8240662698412698, 9346796.34 },
+            { 202503, -0.08507670850767085, 0.007680491551459293, 708.0, 0.7067361111111111, 9412161.16 },
+            { 202504, 0.007621951219512195, 0.14756944444444445, 678.0, 0.7234932407407407, 8737936.7 },
+            { 202505, -0.10136157337367625, 0.11235955056179775, 637.0, 0.6470795698924732, 8533804.69 },
+            { 202506, -0.1127946127946128, 0.15824175824175823, 594.0, 0.5484978703703703, 7309570.51 },
+            { 202507, 0.09487666034155598, 0.2302771855010661, 566.0, 0.5683047491039427, 7488837.3 },
+            { 202508, -0.09012131715771231, 0.0019083969465648854, 543.0, 0.5841456093189964, 6920640.39 },
+            { 202509, 0.07047619047619047, 0.07251908396946564, 554.6666666666666, 0.5636052777777778, 7676955.81 },
+            { 202510, 0.15302491103202848, 0.01726844583987441, 578.3333333333334, 0.6640670250896057, 8160594.97 },
+            { 202511, 0.125, 0.14084507042253522, 646.3333333333334, 0.7547075925925926, 9564423.88 },
+            { 202512, 0.12345679012345678, -0.015625, 732.0, 0.8127323476702509, 10530881.22 }
+        })
+    VAR MonthlyLive = SUMMARIZECOLUMNS('Dim Date'[year_month_key], TREATAS({TRUE()}, 'Dim Date'[is_observed]), "MoMGrowthLive", [Admissions MoM Growth], "YoYGrowthLive", [Admissions YoY Growth], "RollingAdmissionsLive", [Admissions Rolling 3M Average], "OccupancyLive", [Bed Occupancy Rate], "RecognitionUSDLive", [Modeled Recognized Revenue USD])
+    VAR MonthlyExpectedKeys = SELECTCOLUMNS(MonthlyExpected, "KPIKey", [MonthKey])
+    VAR MonthlyLiveKeys = SELECTCOLUMNS(MonthlyLive, "KPIKey", 'Dim Date'[year_month_key])
+    VAR MonthlyKeyDifferences = COUNTROWS(EXCEPT(MonthlyExpectedKeys, MonthlyLiveKeys)) + COUNTROWS(EXCEPT(MonthlyLiveKeys, MonthlyExpectedKeys))
+    VAR MonthlyCompared =
+        ADDCOLUMNS(MonthlyExpected,
+            "MoMGrowthActual", VAR K = [MonthKey] RETURN MAXX(FILTER(MonthlyLive, 'Dim Date'[year_month_key] = K), [MoMGrowthLive]),
+            "YoYGrowthActual", VAR K = [MonthKey] RETURN MAXX(FILTER(MonthlyLive, 'Dim Date'[year_month_key] = K), [YoYGrowthLive]),
+            "RollingAdmissionsActual", VAR K = [MonthKey] RETURN MAXX(FILTER(MonthlyLive, 'Dim Date'[year_month_key] = K), [RollingAdmissionsLive]),
+            "OccupancyActual", VAR K = [MonthKey] RETURN MAXX(FILTER(MonthlyLive, 'Dim Date'[year_month_key] = K), [OccupancyLive]),
+            "RecognitionUSDActual", VAR K = [MonthKey] RETURN MAXX(FILTER(MonthlyLive, 'Dim Date'[year_month_key] = K), [RecognitionUSDLive])
+        )
+    VAR DepartmentExpected =
+        DATATABLE("DepartmentKey", STRING, "AdmissionRankExpected", INTEGER, "OccupancyRankExpected", INTEGER, {
+            { "D000001", 1, 7 },
+            { "D000002", 2, 4 },
+            { "D000003", 5, 6 },
+            { "D000004", 4, 3 },
+            { "D000005", 6, 8 },
+            { "D000006", 8, 5 },
+            { "D000007", 3, 2 },
+            { "D000008", 7, 1 }
+        })
+    VAR DepartmentLive = SUMMARIZECOLUMNS('Dim Department'[department_id], "AdmissionRankLive", [Department Admission Rank], "OccupancyRankLive", [Department Occupancy Rank])
+    VAR DepartmentExpectedKeys = SELECTCOLUMNS(DepartmentExpected, "KPIKey", [DepartmentKey])
+    VAR DepartmentLiveKeys = SELECTCOLUMNS(DepartmentLive, "KPIKey", 'Dim Department'[department_id])
+    VAR DepartmentKeyDifferences = COUNTROWS(EXCEPT(DepartmentExpectedKeys, DepartmentLiveKeys)) + COUNTROWS(EXCEPT(DepartmentLiveKeys, DepartmentExpectedKeys))
+    VAR DepartmentCompared =
+        ADDCOLUMNS(DepartmentExpected,
+            "AdmissionRankActual", VAR K = [DepartmentKey] RETURN MAXX(FILTER(DepartmentLive, 'Dim Department'[department_id] = K), [AdmissionRankLive]),
+            "OccupancyRankActual", VAR K = [DepartmentKey] RETURN MAXX(FILTER(DepartmentLive, 'Dim Department'[department_id] = K), [OccupancyRankLive])
+        )
+    VAR DiagnosisExpected =
+        DATATABLE("DiagnosisKey", STRING, "Eligibility7DExpected", INTEGER, "Events7DExpected", INTEGER, "Eligibility30DExpected", INTEGER, "Events30DExpected", INTEGER, {
+            { "SIM-CAR-1", 1034, 21, 985, 86 },
+            { "SIM-CAR-2", 763, 26, 731, 73 },
+            { "SIM-EMR-1", 1416, 49, 1361, 148 },
+            { "SIM-EMR-2", 1430, 44, 1374, 149 },
+            { "SIM-MED-1", 1291, 40, 1248, 134 },
+            { "SIM-MED-2", 1060, 29, 1018, 106 },
+            { "SIM-NEU-1", 536, 18, 516, 55 },
+            { "SIM-NEU-2", 451, 13, 426, 35 },
+            { "SIM-ONC-1", 698, 24, 675, 77 },
+            { "SIM-ONC-2", 413, 15, 396, 44 },
+            { "SIM-ORT-1", 1154, 45, 1110, 113 },
+            { "SIM-ORT-2", 716, 19, 681, 61 },
+            { "SIM-PED-1", 931, 27, 889, 102 },
+            { "SIM-PED-2", 462, 12, 447, 50 },
+            { "SIM-SUR-1", 1349, 40, 1294, 139 },
+            { "SIM-SUR-2", 874, 35, 850, 87 }
+        })
+    VAR DiagnosisLive = FILTER(SUMMARIZECOLUMNS('Dim Diagnosis'[diagnosis_code], FILTER(VALUES('Dim Diagnosis'[diagnosis_code]), 'Dim Diagnosis'[diagnosis_code] <> "UNSPECIFIED"), "Eligibility7DLive", [Eligible 7D Discharges], "Events7DLive", [Unplanned 7D Readmissions], "Eligibility30DLive", [Eligible 30D Discharges], "Events30DLive", [Unplanned 30D Readmissions]), 'Dim Diagnosis'[diagnosis_code] <> "UNSPECIFIED")
+    VAR DiagnosisExpectedKeys = SELECTCOLUMNS(DiagnosisExpected, "KPIKey", [DiagnosisKey])
+    VAR DiagnosisLiveKeys = SELECTCOLUMNS(DiagnosisLive, "KPIKey", 'Dim Diagnosis'[diagnosis_code])
+    VAR DiagnosisKeyDifferences = COUNTROWS(EXCEPT(DiagnosisExpectedKeys, DiagnosisLiveKeys)) + COUNTROWS(EXCEPT(DiagnosisLiveKeys, DiagnosisExpectedKeys))
+    VAR DiagnosisCompared =
+        ADDCOLUMNS(DiagnosisExpected,
+            "Eligibility7DActual", VAR K = [DiagnosisKey] RETURN MAXX(FILTER(DiagnosisLive, 'Dim Diagnosis'[diagnosis_code] = K), [Eligibility7DLive]),
+            "Events7DActual", VAR K = [DiagnosisKey] RETURN MAXX(FILTER(DiagnosisLive, 'Dim Diagnosis'[diagnosis_code] = K), [Events7DLive]),
+            "Eligibility30DActual", VAR K = [DiagnosisKey] RETURN MAXX(FILTER(DiagnosisLive, 'Dim Diagnosis'[diagnosis_code] = K), [Eligibility30DLive]),
+            "Events30DActual", VAR K = [DiagnosisKey] RETURN MAXX(FILTER(DiagnosisLive, 'Dim Diagnosis'[diagnosis_code] = K), [Events30DLive])
+        )
+    VAR Actual1 = [Admissions]
+    VAR Expected1 = 15000
+    VAR Differences1 = IF(IF(ISBLANK(Expected1), NOT ISBLANK(Actual1), ISBLANK(Actual1) || ABS(Actual1 - Expected1) > 0), 1, 0)
+    VAR Actual2 = [Distinct Admitted Patients]
+    VAR Expected2 = 7568
+    VAR Differences2 = IF(IF(ISBLANK(Expected2), NOT ISBLANK(Actual2), ISBLANK(Actual2) || ABS(Actual2 - Expected2) > 0), 1, 0)
+    VAR Actual3 = [Unplanned Admissions]
+    VAR Expected3 = 10541
+    VAR Differences3 = IF(IF(ISBLANK(Expected3), NOT ISBLANK(Actual3), ISBLANK(Actual3) || ABS(Actual3 - Expected3) > 0), 1, 0)
+    VAR Actual4 = [Scheduled Appointments]
+    VAR Expected4 = 49500
+    VAR Differences4 = IF(IF(ISBLANK(Expected4), NOT ISBLANK(Actual4), ISBLANK(Actual4) || ABS(Actual4 - Expected4) > 0), 1, 0)
+    VAR Actual5 = [Completed Appointments]
+    VAR Expected5 = 40657
+    VAR Differences5 = IF(IF(ISBLANK(Expected5), NOT ISBLANK(Actual5), ISBLANK(Actual5) || ABS(Actual5 - Expected5) > 0), 1, 0)
+    VAR Actual6 = [Cancelled Appointments]
+    VAR Expected6 = 5414
+    VAR Differences6 = IF(IF(ISBLANK(Expected6), NOT ISBLANK(Actual6), ISBLANK(Actual6) || ABS(Actual6 - Expected6) > 0), 1, 0)
+    VAR Actual7 = [No-show Appointments]
+    VAR Expected7 = 3429
+    VAR Differences7 = IF(IF(ISBLANK(Expected7), NOT ISBLANK(Actual7), ISBLANK(Actual7) || ABS(Actual7 - Expected7) > 0), 1, 0)
+    VAR Actual8 = [Median Admission Wait Minutes]
+    VAR Expected8 = 67.0
+    VAR Differences8 = IF(IF(ISBLANK(Expected8), NOT ISBLANK(Actual8), ISBLANK(Actual8) || ABS(Actual8 - Expected8) > 0), 1, 0)
+    VAR Actual9 = [Median Clinic Wait Minutes]
+    VAR Expected9 = 13.0
+    VAR Differences9 = IF(IF(ISBLANK(Expected9), NOT ISBLANK(Actual9), ISBLANK(Actual9) || ABS(Actual9 - Expected9) > 0), 1, 0)
+    VAR Actual10 = [Occupied Bed Seconds]
+    VAR Expected10 = 10387675620
+    VAR Differences10 = IF(IF(ISBLANK(Expected10), NOT ISBLANK(Actual10), ISBLANK(Actual10) || ABS(Actual10 - Expected10) > 0), 1, 0)
+    VAR Actual11 = [Staffed Bed Seconds]
+    VAR Expected11 = 15789600000
+    VAR Differences11 = IF(IF(ISBLANK(Expected11), NOT ISBLANK(Actual11), ISBLANK(Actual11) || ABS(Actual11 - Expected11) > 0), 1, 0)
+    VAR Actual12 = [Bed Occupancy Rate]
+    VAR Expected12 = 0.6578808595531236
+    VAR Differences12 = IF(IF(ISBLANK(Expected12), NOT ISBLANK(Actual12), ISBLANK(Actual12) || ABS(Actual12 - Expected12) > 1E-10), 1, 0)
+    VAR Actual13 = [Index Discharges]
+    VAR Expected13 = 14775
+    VAR Differences13 = IF(IF(ISBLANK(Expected13), NOT ISBLANK(Actual13), ISBLANK(Actual13) || ABS(Actual13 - Expected13) > 0), 1, 0)
+    VAR Actual14 = [Median Length of Stay Days]
+    VAR Expected14 = 6.61875
+    VAR Differences14 = IF(IF(ISBLANK(Expected14), NOT ISBLANK(Actual14), ISBLANK(Actual14) || ABS(Actual14 - Expected14) > 1E-10), 1, 0)
+    VAR Actual15 = [Survey Responses]
+    VAR Expected15 = 7735
+    VAR Differences15 = IF(IF(ISBLANK(Expected15), NOT ISBLANK(Actual15), ISBLANK(Actual15) || ABS(Actual15 - Expected15) > 0), 1, 0)
+    VAR Actual16 = [Mean Satisfaction Rating]
+    VAR Expected16 = 3.534841628959276
+    VAR Differences16 = IF(IF(ISBLANK(Expected16), NOT ISBLANK(Actual16), ISBLANK(Actual16) || ABS(Actual16 - Expected16) > 1E-10), 1, 0)
+    VAR Actual17 = CALCULATE([Survey Responses], KEEPFILTERS('Fact Feedback'[rating] >= 4))
+    VAR Expected17 = 4147
+    VAR Differences17 = IF(IF(ISBLANK(Expected17), NOT ISBLANK(Actual17), ISBLANK(Actual17) || ABS(Actual17 - Expected17) > 0), 1, 0)
+    VAR Actual18 = ROUND(100 * [Gross Billed USD], 0)
+    VAR Expected18 = 22371251768
+    VAR Differences18 = IF(IF(ISBLANK(Expected18), NOT ISBLANK(Actual18), ISBLANK(Actual18) || ABS(Actual18 - Expected18) > 0), 1, 0)
+    VAR Actual19 = ROUND(100 * [Billed Treatment USD], 0)
+    VAR Expected19 = 8583956899
+    VAR Differences19 = IF(IF(ISBLANK(Expected19), NOT ISBLANK(Actual19), ISBLANK(Actual19) || ABS(Actual19 - Expected19) > 0), 1, 0)
+    VAR Actual20 = ROUND(100 * [Assigned Insurance Coverage USD], 0)
+    VAR Expected20 = 16535399518
+    VAR Differences20 = IF(IF(ISBLANK(Expected20), NOT ISBLANK(Actual20), ISBLANK(Actual20) || ABS(Actual20 - Expected20) > 0), 1, 0)
+    VAR Actual21 = ROUND(100 * [Recorded Patient Paid USD], 0)
+    VAR Expected21 = 4389708983
+    VAR Differences21 = IF(IF(ISBLANK(Expected21), NOT ISBLANK(Actual21), ISBLANK(Actual21) || ABS(Actual21 - Expected21) > 0), 1, 0)
+    VAR Actual22 = ROUND(100 * [Outstanding Patient USD], 0)
+    VAR Expected22 = 1446143267
+    VAR Differences22 = IF(IF(ISBLANK(Expected22), NOT ISBLANK(Actual22), ISBLANK(Actual22) || ABS(Actual22 - Expected22) > 0), 1, 0)
+    VAR Actual23 = [Eligible 7D Discharges]
+    VAR Expected23 = 14578
+    VAR Differences23 = IF(IF(ISBLANK(Expected23), NOT ISBLANK(Actual23), ISBLANK(Actual23) || ABS(Actual23 - Expected23) > 0), 1, 0)
+    VAR Actual24 = [Unplanned 7D Readmissions]
+    VAR Expected24 = 457
+    VAR Differences24 = IF(IF(ISBLANK(Expected24), NOT ISBLANK(Actual24), ISBLANK(Actual24) || ABS(Actual24 - Expected24) > 0), 1, 0)
+    VAR Actual25 = [Unplanned 7D Readmission Rate]
+    VAR Expected25 = 0.03134860749073947
+    VAR Differences25 = IF(IF(ISBLANK(Expected25), NOT ISBLANK(Actual25), ISBLANK(Actual25) || ABS(Actual25 - Expected25) > 1E-10), 1, 0)
+    VAR Actual26 = [Eligible 30D Discharges]
+    VAR Expected26 = 14001
+    VAR Differences26 = IF(IF(ISBLANK(Expected26), NOT ISBLANK(Actual26), ISBLANK(Actual26) || ABS(Actual26 - Expected26) > 0), 1, 0)
+    VAR Actual27 = [Unplanned 30D Readmissions]
+    VAR Expected27 = 1459
+    VAR Differences27 = IF(IF(ISBLANK(Expected27), NOT ISBLANK(Actual27), ISBLANK(Actual27) || ABS(Actual27 - Expected27) > 0), 1, 0)
+    VAR Actual28 = [Unplanned 30D Readmission Rate]
+    VAR Expected28 = 0.10420684236840226
+    VAR Differences28 = IF(IF(ISBLANK(Expected28), NOT ISBLANK(Actual28), ISBLANK(Actual28) || ABS(Actual28 - Expected28) > 1E-10), 1, 0)
+    VAR Actual29 = [ICU Occupancy Rate]
+    VAR Expected29 = 0.7917328494705376
+    VAR Differences29 = IF(IF(ISBLANK(Expected29), NOT ISBLANK(Actual29), ISBLANK(Actual29) || ABS(Actual29 - Expected29) > 1E-10), 1, 0)
+    VAR Actual30 = COUNTROWS('Fact Revenue')
+    VAR Expected30 = 14775
+    VAR Differences30 = IF(IF(ISBLANK(Expected30), NOT ISBLANK(Actual30), ISBLANK(Actual30) || ABS(Actual30 - Expected30) > 0), 1, 0)
+    VAR Actual31 = ROUND(100 * [Modeled Recognized Revenue USD], 0)
+    VAR Expected31 = 19882652318
+    VAR Differences31 = IF(IF(ISBLANK(Expected31), NOT ISBLANK(Actual31), ISBLANK(Actual31) || ABS(Actual31 - Expected31) > 0), 1, 0)
+    VAR Actual32 = ROUND(100 * [Contractual Adjustments USD], 0)
+    VAR Expected32 = 2577641169
+    VAR Differences32 = IF(IF(ISBLANK(Expected32), NOT ISBLANK(Actual32), ISBLANK(Actual32) || ABS(Actual32 - Expected32) > 0), 1, 0)
+    VAR Actual33 = [Admissions]
+    VAR Expected33 = 15000
+    VAR Differences33 = IF(IF(ISBLANK(Expected33), NOT ISBLANK(Actual33), ISBLANK(Actual33) || ABS(Actual33 - Expected33) > 0), 1, 0)
+    VAR Actual34 = [Occupied Bed Seconds]
+    VAR Expected34 = 10387675620
+    VAR Differences34 = IF(IF(ISBLANK(Expected34), NOT ISBLANK(Actual34), ISBLANK(Actual34) || ABS(Actual34 - Expected34) > 0), 1, 0)
+    VAR Actual35 = [Eligible 7D Discharges]
+    VAR Expected35 = 14578
+    VAR Differences35 = IF(IF(ISBLANK(Expected35), NOT ISBLANK(Actual35), ISBLANK(Actual35) || ABS(Actual35 - Expected35) > 0), 1, 0)
+    VAR Actual36 = [Unplanned 7D Readmissions]
+    VAR Expected36 = 457
+    VAR Differences36 = IF(IF(ISBLANK(Expected36), NOT ISBLANK(Actual36), ISBLANK(Actual36) || ABS(Actual36 - Expected36) > 0), 1, 0)
+    VAR Actual37 = [Eligible 30D Discharges]
+    VAR Expected37 = 14001
+    VAR Differences37 = IF(IF(ISBLANK(Expected37), NOT ISBLANK(Actual37), ISBLANK(Actual37) || ABS(Actual37 - Expected37) > 0), 1, 0)
+    VAR Actual38 = [Unplanned 30D Readmissions]
+    VAR Expected38 = 1459
+    VAR Differences38 = IF(IF(ISBLANK(Expected38), NOT ISBLANK(Actual38), ISBLANK(Actual38) || ABS(Actual38 - Expected38) > 0), 1, 0)
+    VAR Actual39 = ROUND(100 * [Modeled Recognized Revenue USD], 0)
+    VAR Expected39 = 19882652318
+    VAR Differences39 = IF(IF(ISBLANK(Expected39), NOT ISBLANK(Actual39), ISBLANK(Actual39) || ABS(Actual39 - Expected39) > 0), 1, 0)
+    VAR Actual40 = [ICU Occupancy Rate]
+    VAR Expected40 = 0.7917000000000001
+    VAR Differences40 = IF(IF(ISBLANK(Expected40), NOT ISBLANK(Actual40), ISBLANK(Actual40) || ABS(Actual40 - Expected40) > 0.00005001), 1, 0)
+    VAR Differences41 = DiagnosisKeyDifferences + COUNTROWS(FILTER(DiagnosisCompared, IF(ISBLANK([Eligibility7DExpected]), NOT ISBLANK([Eligibility7DActual]), ISBLANK([Eligibility7DActual]) || ABS([Eligibility7DActual] - [Eligibility7DExpected]) > 0) || IF(ISBLANK([Events7DExpected]), NOT ISBLANK([Events7DActual]), ISBLANK([Events7DActual]) || ABS([Events7DActual] - [Events7DExpected]) > 0) || IF(ISBLANK([Eligibility30DExpected]), NOT ISBLANK([Eligibility30DActual]), ISBLANK([Eligibility30DActual]) || ABS([Eligibility30DActual] - [Eligibility30DExpected]) > 0) || IF(ISBLANK([Events30DExpected]), NOT ISBLANK([Events30DActual]), ISBLANK([Events30DActual]) || ABS([Events30DActual] - [Events30DExpected]) > 0)))
+    VAR Differences42 = MonthlyKeyDifferences + COUNTROWS(FILTER(MonthlyCompared, IF(ISBLANK([MoMGrowthExpected]), NOT ISBLANK([MoMGrowthActual]), ISBLANK([MoMGrowthActual]) || ABS([MoMGrowthActual] - [MoMGrowthExpected]) > 1E-10)))
+    VAR Differences43 = MonthlyKeyDifferences + COUNTROWS(FILTER(MonthlyCompared, IF(ISBLANK([YoYGrowthExpected]), NOT ISBLANK([YoYGrowthActual]), ISBLANK([YoYGrowthActual]) || ABS([YoYGrowthActual] - [YoYGrowthExpected]) > 1E-10)))
+    VAR Differences44 = MonthlyKeyDifferences + COUNTROWS(FILTER(MonthlyCompared, IF(ISBLANK([RollingAdmissionsExpected]), NOT ISBLANK([RollingAdmissionsActual]), ISBLANK([RollingAdmissionsActual]) || ABS([RollingAdmissionsActual] - [RollingAdmissionsExpected]) > 1E-8)))
+    VAR Differences45 = MonthlyKeyDifferences + COUNTROWS(FILTER(MonthlyCompared, IF(ISBLANK([OccupancyExpected]), NOT ISBLANK([OccupancyActual]), ISBLANK([OccupancyActual]) || ABS([OccupancyActual] - [OccupancyExpected]) > 1E-10)))
+    VAR Differences46 = MonthlyKeyDifferences + COUNTROWS(FILTER(MonthlyCompared, IF(ISBLANK([RecognitionUSDExpected]), NOT ISBLANK([RecognitionUSDActual]), ISBLANK([RecognitionUSDActual]) || ABS([RecognitionUSDActual] - [RecognitionUSDExpected]) > 0.000001)))
+    VAR Differences47 = DepartmentKeyDifferences + COUNTROWS(FILTER(DepartmentCompared, IF(ISBLANK([AdmissionRankExpected]), NOT ISBLANK([AdmissionRankActual]), ISBLANK([AdmissionRankActual]) || ABS([AdmissionRankActual] - [AdmissionRankExpected]) > 0) || IF(ISBLANK([OccupancyRankExpected]), NOT ISBLANK([OccupancyRankActual]), ISBLANK([OccupancyRankActual]) || ABS([OccupancyRankActual] - [OccupancyRankExpected]) > 0)))
+
+EVALUATE
+UNION(
+    ROW("Check number", 1, "Check", "Admissions", "Expected", Expected1, "Actual", Actual1, "Expected rows", 1, "Differences", Differences1 + 0, "Status", IF(Differences1 = 0, "PASS", "FAIL")),
+    ROW("Check number", 2, "Check", "Distinct admitted patients", "Expected", Expected2, "Actual", Actual2, "Expected rows", 1, "Differences", Differences2 + 0, "Status", IF(Differences2 = 0, "PASS", "FAIL")),
+    ROW("Check number", 3, "Check", "Unplanned admissions", "Expected", Expected3, "Actual", Actual3, "Expected rows", 1, "Differences", Differences3 + 0, "Status", IF(Differences3 = 0, "PASS", "FAIL")),
+    ROW("Check number", 4, "Check", "Scheduled appointments", "Expected", Expected4, "Actual", Actual4, "Expected rows", 1, "Differences", Differences4 + 0, "Status", IF(Differences4 = 0, "PASS", "FAIL")),
+    ROW("Check number", 5, "Check", "Completed appointments", "Expected", Expected5, "Actual", Actual5, "Expected rows", 1, "Differences", Differences5 + 0, "Status", IF(Differences5 = 0, "PASS", "FAIL")),
+    ROW("Check number", 6, "Check", "Cancelled appointments", "Expected", Expected6, "Actual", Actual6, "Expected rows", 1, "Differences", Differences6 + 0, "Status", IF(Differences6 = 0, "PASS", "FAIL")),
+    ROW("Check number", 7, "Check", "No-show appointments", "Expected", Expected7, "Actual", Actual7, "Expected rows", 1, "Differences", Differences7 + 0, "Status", IF(Differences7 = 0, "PASS", "FAIL")),
+    ROW("Check number", 8, "Check", "Median admission wait", "Expected", Expected8, "Actual", Actual8, "Expected rows", 1, "Differences", Differences8 + 0, "Status", IF(Differences8 = 0, "PASS", "FAIL")),
+    ROW("Check number", 9, "Check", "Median clinic wait", "Expected", Expected9, "Actual", Actual9, "Expected rows", 1, "Differences", Differences9 + 0, "Status", IF(Differences9 = 0, "PASS", "FAIL")),
+    ROW("Check number", 10, "Check", "Occupied seconds", "Expected", Expected10, "Actual", Actual10, "Expected rows", 1, "Differences", Differences10 + 0, "Status", IF(Differences10 = 0, "PASS", "FAIL")),
+    ROW("Check number", 11, "Check", "Capacity seconds", "Expected", Expected11, "Actual", Actual11, "Expected rows", 1, "Differences", Differences11 + 0, "Status", IF(Differences11 = 0, "PASS", "FAIL")),
+    ROW("Check number", 12, "Check", "Bed occupancy", "Expected", Expected12, "Actual", Actual12, "Expected rows", 1, "Differences", Differences12 + 0, "Status", IF(Differences12 = 0, "PASS", "FAIL")),
+    ROW("Check number", 13, "Check", "Index discharges", "Expected", Expected13, "Actual", Actual13, "Expected rows", 1, "Differences", Differences13 + 0, "Status", IF(Differences13 = 0, "PASS", "FAIL")),
+    ROW("Check number", 14, "Check", "Median stay days", "Expected", Expected14, "Actual", Actual14, "Expected rows", 1, "Differences", Differences14 + 0, "Status", IF(Differences14 = 0, "PASS", "FAIL")),
+    ROW("Check number", 15, "Check", "Survey responses", "Expected", Expected15, "Actual", Actual15, "Expected rows", 1, "Differences", Differences15 + 0, "Status", IF(Differences15 = 0, "PASS", "FAIL")),
+    ROW("Check number", 16, "Check", "Mean rating", "Expected", Expected16, "Actual", Actual16, "Expected rows", 1, "Differences", Differences16 + 0, "Status", IF(Differences16 = 0, "PASS", "FAIL")),
+    ROW("Check number", 17, "Check", "Favorable responses", "Expected", Expected17, "Actual", Actual17, "Expected rows", 1, "Differences", Differences17 + 0, "Status", IF(Differences17 = 0, "PASS", "FAIL")),
+    ROW("Check number", 18, "Check", "Gross billed cents", "Expected", Expected18, "Actual", Actual18, "Expected rows", 1, "Differences", Differences18 + 0, "Status", IF(Differences18 = 0, "PASS", "FAIL")),
+    ROW("Check number", 19, "Check", "Treatment billed cents", "Expected", Expected19, "Actual", Actual19, "Expected rows", 1, "Differences", Differences19 + 0, "Status", IF(Differences19 = 0, "PASS", "FAIL")),
+    ROW("Check number", 20, "Check", "Assigned coverage cents", "Expected", Expected20, "Actual", Actual20, "Expected rows", 1, "Differences", Differences20 + 0, "Status", IF(Differences20 = 0, "PASS", "FAIL")),
+    ROW("Check number", 21, "Check", "Patient paid cents", "Expected", Expected21, "Actual", Actual21, "Expected rows", 1, "Differences", Differences21 + 0, "Status", IF(Differences21 = 0, "PASS", "FAIL")),
+    ROW("Check number", 22, "Check", "Outstanding cents", "Expected", Expected22, "Actual", Actual22, "Expected rows", 1, "Differences", Differences22 + 0, "Status", IF(Differences22 = 0, "PASS", "FAIL")),
+    ROW("Check number", 23, "Check", "Eligible 7D", "Expected", Expected23, "Actual", Actual23, "Expected rows", 1, "Differences", Differences23 + 0, "Status", IF(Differences23 = 0, "PASS", "FAIL")),
+    ROW("Check number", 24, "Check", "Readmitted 7D", "Expected", Expected24, "Actual", Actual24, "Expected rows", 1, "Differences", Differences24 + 0, "Status", IF(Differences24 = 0, "PASS", "FAIL")),
+    ROW("Check number", 25, "Check", "Readmission rate 7D", "Expected", Expected25, "Actual", Actual25, "Expected rows", 1, "Differences", Differences25 + 0, "Status", IF(Differences25 = 0, "PASS", "FAIL")),
+    ROW("Check number", 26, "Check", "Eligible 30D", "Expected", Expected26, "Actual", Actual26, "Expected rows", 1, "Differences", Differences26 + 0, "Status", IF(Differences26 = 0, "PASS", "FAIL")),
+    ROW("Check number", 27, "Check", "Readmitted 30D", "Expected", Expected27, "Actual", Actual27, "Expected rows", 1, "Differences", Differences27 + 0, "Status", IF(Differences27 = 0, "PASS", "FAIL")),
+    ROW("Check number", 28, "Check", "Readmission rate 30D", "Expected", Expected28, "Actual", Actual28, "Expected rows", 1, "Differences", Differences28 + 0, "Status", IF(Differences28 = 0, "PASS", "FAIL")),
+    ROW("Check number", 29, "Check", "ICU occupancy", "Expected", Expected29, "Actual", Actual29, "Expected rows", 1, "Differences", Differences29 + 0, "Status", IF(Differences29 = 0, "PASS", "FAIL")),
+    ROW("Check number", 30, "Check", "Recognized events", "Expected", Expected30, "Actual", Actual30, "Expected rows", 1, "Differences", Differences30 + 0, "Status", IF(Differences30 = 0, "PASS", "FAIL")),
+    ROW("Check number", 31, "Check", "Recognition cents", "Expected", Expected31, "Actual", Actual31, "Expected rows", 1, "Differences", Differences31 + 0, "Status", IF(Differences31 = 0, "PASS", "FAIL")),
+    ROW("Check number", 32, "Check", "Adjustment cents", "Expected", Expected32, "Actual", Actual32, "Expected rows", 1, "Differences", Differences32 + 0, "Status", IF(Differences32 = 0, "PASS", "FAIL")),
+    ROW("Check number", 33, "Check", "SQL total admissions", "Expected", Expected33, "Actual", Actual33, "Expected rows", 1, "Differences", Differences33 + 0, "Status", IF(Differences33 = 0, "PASS", "FAIL")),
+    ROW("Check number", 34, "Check", "SQL occupied seconds", "Expected", Expected34, "Actual", Actual34, "Expected rows", 1, "Differences", Differences34 + 0, "Status", IF(Differences34 = 0, "PASS", "FAIL")),
+    ROW("Check number", 35, "Check", "SQL 7D eligible", "Expected", Expected35, "Actual", Actual35, "Expected rows", 1, "Differences", Differences35 + 0, "Status", IF(Differences35 = 0, "PASS", "FAIL")),
+    ROW("Check number", 36, "Check", "SQL 7D returns", "Expected", Expected36, "Actual", Actual36, "Expected rows", 1, "Differences", Differences36 + 0, "Status", IF(Differences36 = 0, "PASS", "FAIL")),
+    ROW("Check number", 37, "Check", "SQL 30D eligible", "Expected", Expected37, "Actual", Actual37, "Expected rows", 1, "Differences", Differences37 + 0, "Status", IF(Differences37 = 0, "PASS", "FAIL")),
+    ROW("Check number", 38, "Check", "SQL 30D returns", "Expected", Expected38, "Actual", Actual38, "Expected rows", 1, "Differences", Differences38 + 0, "Status", IF(Differences38 = 0, "PASS", "FAIL")),
+    ROW("Check number", 39, "Check", "SQL modeled recognition cents", "Expected", Expected39, "Actual", Actual39, "Expected rows", 1, "Differences", Differences39 + 0, "Status", IF(Differences39 = 0, "PASS", "FAIL")),
+    ROW("Check number", 40, "Check", "SQL model ICU occupancy", "Expected", Expected40, "Actual", Actual40, "Expected rows", 1, "Differences", Differences40 + 0, "Status", IF(Differences40 = 0, "PASS", "FAIL")),
+    ROW("Check number", 41, "Check", "SQL diagnosis-specific eligibility and returns", "Expected", COUNTROWS(DiagnosisExpected), "Actual", COUNTROWS(DiagnosisLive), "Expected rows", 16, "Differences", Differences41 + 0, "Status", IF(Differences41 = 0, "PASS", "FAIL")),
+    ROW("Check number", 42, "Check", "SQL mom_growth monthly contexts", "Expected", COUNTROWS(MonthlyExpected), "Actual", COUNTROWS(MonthlyLive), "Expected rows", 24, "Differences", Differences42 + 0, "Status", IF(Differences42 = 0, "PASS", "FAIL")),
+    ROW("Check number", 43, "Check", "SQL yoy_growth monthly contexts", "Expected", COUNTROWS(MonthlyExpected), "Actual", COUNTROWS(MonthlyLive), "Expected rows", 24, "Differences", Differences43 + 0, "Status", IF(Differences43 = 0, "PASS", "FAIL")),
+    ROW("Check number", 44, "Check", "SQL rolling_3m_average monthly contexts", "Expected", COUNTROWS(MonthlyExpected), "Actual", COUNTROWS(MonthlyLive), "Expected rows", 24, "Differences", Differences44 + 0, "Status", IF(Differences44 = 0, "PASS", "FAIL")),
+    ROW("Check number", 45, "Check", "SQL monthly bed occupancy", "Expected", COUNTROWS(MonthlyExpected), "Actual", COUNTROWS(MonthlyLive), "Expected rows", 24, "Differences", Differences45 + 0, "Status", IF(Differences45 = 0, "PASS", "FAIL")),
+    ROW("Check number", 46, "Check", "SQL monthly recognition", "Expected", COUNTROWS(MonthlyExpected), "Actual", COUNTROWS(MonthlyLive), "Expected rows", 24, "Differences", Differences46 + 0, "Status", IF(Differences46 = 0, "PASS", "FAIL")),
+    ROW("Check number", 47, "Check", "SQL department admission and occupancy ranks", "Expected", COUNTROWS(DepartmentExpected), "Actual", COUNTROWS(DepartmentLive), "Expected rows", 8, "Differences", Differences47 + 0, "Status", IF(Differences47 = 0, "PASS", "FAIL"))
+)
+ORDER BY [Check number]
+
+EVALUATE MonthlyCompared
+ORDER BY [MonthKey]
+
+EVALUATE DepartmentCompared
+ORDER BY [DepartmentKey]
+
+EVALUATE DiagnosisCompared
+ORDER BY [DiagnosisKey]

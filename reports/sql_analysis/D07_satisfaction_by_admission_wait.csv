@@ -1,0 +1,5 @@
+wait_band,responses,mean_rating,favorable_response_pct
+01 Under 30 min,830,4.02,74.70
+02 30–59 min,2517,3.84,66.87
+03 60–119 min,3081,3.49,50.86
+04 120+ min,1307,2.73,21.19

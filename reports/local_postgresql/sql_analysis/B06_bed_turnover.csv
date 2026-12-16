@@ -1,0 +1,9 @@
+department_id,department_name,staffed_bed_days,releases,observed_gaps,releases_per_100_bed_days,median_hours_to_next_occupancy
+D000001,Emergency Medicine,27047,2890,2889,10.69,91.98
+D000002,General Medicine,35819,2381,2380,6.65,72.84
+D000003,Cardiology,24123,1823,1817,7.56,97.37
+D000004,Orthopedics,20468,1896,1894,9.26,61.37
+D000005,Pediatrics,21930,1406,1397,6.41,209.38
+D000006,Neurology,14620,1004,999,6.87,87.13
+D000007,General Surgery,24123,2249,2248,9.32,41.38
+D000008,Oncology,14620,1126,1126,7.70,49.33

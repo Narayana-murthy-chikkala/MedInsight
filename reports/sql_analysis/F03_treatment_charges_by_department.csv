@@ -1,0 +1,9 @@
+department_name,bills,treatment_billed_usd,median_treatment_usd,p90_treatment_usd,treatment_share_of_gross_pct
+General Surgery,2242,23588347.68,9424.81,16761.68,50.42
+Oncology,1122,10752096.13,8780.72,14965.55,41.63
+Orthopedics,1883,16770576.20,8007.25,14157.93,50.57
+Cardiology,1814,13546840.19,6726.26,11869.44,38.47
+Neurology,999,6134196.74,5640.35,9575.82,33.12
+General Medicine,2375,6230827.87,2370.73,4192.35,19.85
+Pediatrics,1403,3487974.23,2249.79,3872.28,28.66
+Emergency Medicine,2876,5328709.95,1638.14,3057.58,25.82

@@ -1,0 +1,9 @@
+department_id,department_name,patients_seen,inpatient_patients,outpatient_patients,included_encounters
+D000002,General Medicine,6059,2054,5280,10736
+D000001,Emergency Medicine,5627,2388,4221,8488
+D000007,General Surgery,5083,1960,4087,7865
+D000003,Cardiology,4863,1614,4001,7326
+D000004,Orthopedics,4441,1681,3446,6404
+D000008,Oncology,3131,1049,2389,3969
+D000006,Neurology,3121,947,2447,3886
+D000005,Pediatrics,1592,939,1555,6983

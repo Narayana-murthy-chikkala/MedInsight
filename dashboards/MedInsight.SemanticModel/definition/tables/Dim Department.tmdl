@@ -1,0 +1,20 @@
+table 'Dim Department'
+	lineageTag: 8a487973-26cd-5616-9a45-21057ef9efaf
+
+	column department_id
+		dataType: string
+		isKey
+		lineageTag: 8ca5ccc5-fd0b-5853-8c50-61c5d2707d4c
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column department_name
+		dataType: string
+		lineageTag: 8fb7e71f-1485-567e-9bb8-37e8a1026774
+		summarizeBy: none
+		sourceColumn: department_name
+
+	partition 'Dim Department' = m
+		mode: import
+		source = fxMedInsightView("dim_department", {{"department_id", type text}, {"department_name", type text}})
+

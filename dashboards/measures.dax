@@ -1,0 +1,185 @@
+// Paste into Power BI DAX Query View after creating the imported model.
+DEFINE
+    MEASURE 'Fact Admissions'[Admissions] = COALESCE(COUNTROWS('Fact Admissions'), 0)
+    MEASURE 'Fact Admissions'[Distinct Admitted Patients] = COALESCE(DISTINCTCOUNT('Fact Admissions'[patient_id]), 0)
+    MEASURE 'Fact Admissions'[Unplanned Admissions] =
+        CALCULATE([Admissions], KEEPFILTERS('Fact Admissions'[is_unplanned] = TRUE()))
+    MEASURE 'Fact Admissions'[Unplanned Admission Rate] = DIVIDE([Unplanned Admissions], [Admissions])
+    MEASURE 'Fact Admissions'[Admissions Discharged by Cutoff] =
+        CALCULATE([Admissions], KEEPFILTERS('Fact Admissions'[discharged_by_cutoff] = TRUE()))
+    MEASURE 'Fact Admissions'[Full Month Admissions] =
+        VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+        RETURN
+            IF(
+                NOT ISBLANK(MonthStart)
+                    && SELECTEDVALUE('Dim Date'[is_complete_month], FALSE())
+                    && COUNTROWS('Dim Date') = DAY(EOMONTH(MonthStart, 0)),
+                [Admissions]
+            )
+    MEASURE 'Fact Admissions'[Admissions MoM Growth] =
+        VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+        VAR CurrentCount = [Full Month Admissions]
+        RETURN
+            IF(NOT ISBLANK(CurrentCount),
+                VAR PreviousStart = EDATE(MonthStart, -1)
+                VAR PreviousCount = CALCULATE([Full Month Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[month_start] = PreviousStart)
+                RETURN IF(NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+            )
+    MEASURE 'Fact Admissions'[Admissions YoY Growth] =
+        VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+        VAR CurrentCount = [Full Month Admissions]
+        RETURN
+            IF(NOT ISBLANK(CurrentCount),
+                VAR PreviousStart = EDATE(MonthStart, -12)
+                VAR PreviousCount = CALCULATE([Full Month Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[month_start] = PreviousStart)
+                RETURN IF(NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+            )
+    MEASURE 'Fact Admissions'[Full Year Admissions] =
+        VAR CurrentYear = SELECTEDVALUE('Dim Date'[calendar_year])
+        RETURN
+            IF(
+                NOT ISBLANK(CurrentYear)
+                    && SELECTEDVALUE('Dim Date'[is_complete_year], FALSE())
+                    && COUNTROWS('Dim Date') = DATEDIFF(DATE(CurrentYear, 1, 1), DATE(CurrentYear + 1, 1, 1), DAY),
+                [Admissions]
+            )
+    MEASURE 'Fact Admissions'[Annual Admission Growth] =
+        VAR CurrentYear = SELECTEDVALUE('Dim Date'[calendar_year])
+        VAR CurrentCount = [Full Year Admissions]
+        VAR PreviousCount =
+            CALCULATE([Full Year Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[calendar_year] = CurrentYear - 1)
+        RETURN
+            IF(NOT ISBLANK(CurrentCount) && NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+    MEASURE 'Fact Admissions'[Admissions Rolling 3M Average] =
+        VAR Anchor = SELECTEDVALUE('Dim Date'[month_start])
+        RETURN
+            IF(NOT ISBLANK([Full Month Admissions]),
+                VAR WindowStart = EDATE(Anchor, -2)
+                VAR WindowEnd = EDATE(Anchor, 1)
+                VAR Period = FILTER(ALL('Dim Date'), 'Dim Date'[calendar_date] >= WindowStart && 'Dim Date'[calendar_date] < WindowEnd)
+                VAR ObservedDays = COUNTROWS(FILTER(Period, 'Dim Date'[is_observed]))
+                RETURN
+                    IF(ObservedDays = DATEDIFF(WindowStart, WindowEnd, DAY),
+                        DIVIDE(CALCULATE([Admissions], Period), 3)
+                    )
+            )
+    MEASURE 'Fact Admissions'[Mean Admission Wait Minutes] = AVERAGE('Fact Admissions'[admission_wait_minutes])
+    MEASURE 'Fact Admissions'[Median Admission Wait Minutes] = MEDIAN('Fact Admissions'[admission_wait_minutes])
+    MEASURE 'Fact Admissions'[P90 Admission Wait Minutes] =
+        IF([Admissions] > 0, PERCENTILE.INC('Fact Admissions'[admission_wait_minutes], 0.9))
+    MEASURE 'Fact Admissions'[Department Admission Rank] =
+        IF(HASONEVALUE('Dim Department'[department_id]) && [Admissions] > 0,
+            RANKX(
+                FILTER(ALLSELECTED('Dim Department'), CALCULATE([Admissions]) > 0),
+                [Admissions], , DESC, DENSE
+            )
+        )
+
+    MEASURE 'Fact Appointments'[Scheduled Appointments] =
+        IF(NOT ISFILTERED('Dim Diagnosis'), COALESCE(COUNTROWS('Fact Appointments'), 0))
+    MEASURE 'Fact Appointments'[Completed Appointments] =
+        CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "Completed"))
+    MEASURE 'Fact Appointments'[Appointment Completion Rate] = DIVIDE([Completed Appointments], [Scheduled Appointments])
+    MEASURE 'Fact Appointments'[Cancelled Appointments] =
+        CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "Cancelled"))
+    MEASURE 'Fact Appointments'[No-show Appointments] =
+        CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "No-show"))
+    MEASURE 'Fact Appointments'[Appointment Cancellation Rate] = DIVIDE([Cancelled Appointments], [Scheduled Appointments])
+    MEASURE 'Fact Appointments'[Appointment No-show Rate] = DIVIDE([No-show Appointments], [Scheduled Appointments])
+    MEASURE 'Fact Appointments'[Mean Clinic Wait Minutes] =
+        IF([Completed Appointments] > 0, CALCULATE(AVERAGE('Fact Appointments'[wait_minutes]), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+    MEASURE 'Fact Appointments'[Median Clinic Wait Minutes] =
+        IF([Completed Appointments] > 0, CALCULATE(MEDIAN('Fact Appointments'[wait_minutes]), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+    MEASURE 'Fact Appointments'[P90 Clinic Wait Minutes] =
+        IF([Completed Appointments] > 0, CALCULATE(PERCENTILE.INC('Fact Appointments'[wait_minutes], 0.9), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+    MEASURE 'Fact Appointments'[Doctor Recorded Encounters] =
+        IF(NOT ISBLANK([Completed Appointments]), [Admissions] + [Completed Appointments])
+
+    MEASURE 'Fact Bed Days'[Occupied Bed Seconds] =
+        IF(NOT (ISFILTERED('Dim Patient') || ISFILTERED('Dim Doctor') || ISFILTERED('Dim Diagnosis')),
+            SUM('Fact Bed Days'[occupied_seconds])
+        )
+    MEASURE 'Fact Bed Days'[Staffed Bed Seconds] =
+        IF(NOT (ISFILTERED('Dim Patient') || ISFILTERED('Dim Doctor') || ISFILTERED('Dim Diagnosis')),
+            SUM('Fact Bed Days'[capacity_seconds])
+        )
+    MEASURE 'Fact Bed Days'[Occupied Bed Hours] = DIVIDE([Occupied Bed Seconds], 3600)
+    MEASURE 'Fact Bed Days'[Staffed Bed Hours] = DIVIDE([Staffed Bed Seconds], 3600)
+    MEASURE 'Fact Bed Days'[Available Bed Hours] =
+        IF(NOT ISBLANK([Staffed Bed Seconds]), DIVIDE([Staffed Bed Seconds] - [Occupied Bed Seconds], 3600))
+    MEASURE 'Fact Bed Days'[Staffed Bed Days] = DIVIDE([Staffed Bed Seconds], 86400)
+    MEASURE 'Fact Bed Days'[Bed Occupancy Rate] = DIVIDE([Occupied Bed Seconds], [Staffed Bed Seconds])
+    MEASURE 'Fact Bed Days'[ICU Occupancy Rate] =
+        IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()),
+            CALCULATE([Bed Occupancy Rate], KEEPFILTERS('Dim Bed Service'[service_level] = "ICU"))
+        )
+    MEASURE 'Fact Bed Days'[ICU Staffed Bed Hours] =
+        IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()),
+            CALCULATE([Staffed Bed Hours], KEEPFILTERS('Dim Bed Service'[service_level] = "ICU"))
+        )
+    MEASURE 'Fact Bed Days'[Rolling 7D Bed Occupancy] =
+        VAR AnchorDate = SELECTEDVALUE('Dim Date'[calendar_date])
+        RETURN
+            IF(NOT ISBLANK(AnchorDate),
+                VAR Period = FILTER(ALL('Dim Date'), 'Dim Date'[calendar_date] >= AnchorDate - 6 && 'Dim Date'[calendar_date] <= AnchorDate && 'Dim Date'[is_observed])
+                RETURN IF(COUNTROWS(Period) = 7, CALCULATE([Bed Occupancy Rate], Period))
+            )
+    MEASURE 'Fact Bed Days'[Department Occupancy Rank] =
+        IF(HASONEVALUE('Dim Department'[department_id]) && NOT ISBLANK([Bed Occupancy Rate]),
+            RANKX(
+                FILTER(ALLSELECTED('Dim Department'), NOT ISBLANK(CALCULATE([Staffed Bed Seconds]))),
+                ROUND([Bed Occupancy Rate], 12), , DESC, DENSE
+            )
+        )
+
+    MEASURE 'Fact Readmissions'[Index Discharges] = COALESCE(COUNTROWS('Fact Readmissions'), 0)
+    MEASURE 'Fact Readmissions'[Mean Length of Stay Days] = AVERAGE('Fact Readmissions'[length_of_stay_days])
+    MEASURE 'Fact Readmissions'[Median Length of Stay Days] = MEDIAN('Fact Readmissions'[length_of_stay_days])
+    MEASURE 'Fact Readmissions'[Discharges per 100 Staffed Bed Days] =
+        IF(NOT ISFILTERED('Dim Bed Service'), DIVIDE(100 * [Index Discharges], [Staffed Bed Days]))
+    MEASURE 'Fact Readmissions'[Eligible 7D Discharges] =
+        CALCULATE([Index Discharges], KEEPFILTERS('Fact Readmissions'[eligible_7d] = TRUE()))
+    MEASURE 'Fact Readmissions'[Eligible 30D Discharges] =
+        CALCULATE([Index Discharges], KEEPFILTERS('Fact Readmissions'[eligible_30d] = TRUE()))
+    MEASURE 'Fact Readmissions'[Unplanned 7D Readmissions] =
+        CALCULATE([Eligible 7D Discharges], KEEPFILTERS('Fact Readmissions'[readmitted_7d] = TRUE()))
+    MEASURE 'Fact Readmissions'[Unplanned 30D Readmissions] =
+        CALCULATE([Eligible 30D Discharges], KEEPFILTERS('Fact Readmissions'[readmitted_30d] = TRUE()))
+    MEASURE 'Fact Readmissions'[Unplanned 7D Readmission Rate] = DIVIDE([Unplanned 7D Readmissions], [Eligible 7D Discharges])
+    MEASURE 'Fact Readmissions'[Unplanned 30D Readmission Rate] = DIVIDE([Unplanned 30D Readmissions], [Eligible 30D Discharges])
+    MEASURE 'Fact Readmissions'[Diagnosis 7D Readmission Rate] =
+        IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), [Unplanned 7D Readmission Rate])
+    MEASURE 'Fact Readmissions'[Diagnosis 30D Readmission Rate] =
+        IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), [Unplanned 30D Readmission Rate])
+
+    MEASURE 'Fact Feedback'[Survey Responses] = COALESCE(COUNTROWS('Fact Feedback'), 0)
+    MEASURE 'Fact Feedback'[Survey Response Coverage] = DIVIDE([Survey Responses], [Admissions Discharged by Cutoff])
+    MEASURE 'Fact Feedback'[Mean Satisfaction Rating] = AVERAGE('Fact Feedback'[rating])
+    MEASURE 'Fact Feedback'[Favorable Satisfaction Rate] =
+        DIVIDE(CALCULATE([Survey Responses], KEEPFILTERS('Fact Feedback'[rating] >= 4)), [Survey Responses])
+
+    MEASURE 'Fact Billing'[Issued Bills] = COALESCE(COUNTROWS('Fact Billing'), 0)
+    MEASURE 'Fact Billing'[Gross Billed USD] = SUM('Fact Billing'[gross_charge])
+    MEASURE 'Fact Billing'[Billed Treatment USD] = SUM('Fact Billing'[treatment_charge])
+    MEASURE 'Fact Billing'[Mean Billed Treatment USD] = AVERAGE('Fact Billing'[treatment_charge])
+    MEASURE 'Fact Billing'[Median Billed Treatment USD] = MEDIAN('Fact Billing'[treatment_charge])
+    MEASURE 'Fact Billing'[Assigned Insurance Coverage USD] = SUM('Fact Billing'[insurance_covered])
+    MEASURE 'Fact Billing'[Assigned Insurance Coverage Rate] = DIVIDE([Assigned Insurance Coverage USD], [Gross Billed USD])
+    MEASURE 'Fact Billing'[Patient Responsibility USD] = SUM('Fact Billing'[patient_responsibility])
+    MEASURE 'Fact Billing'[Recorded Patient Paid USD] = SUM('Fact Billing'[patient_paid])
+    MEASURE 'Fact Billing'[Outstanding Patient USD] = SUM('Fact Billing'[patient_outstanding])
+    MEASURE 'Fact Billing'[Recorded Patient Collection Rate] = DIVIDE([Recorded Patient Paid USD], [Patient Responsibility USD])
+    MEASURE 'Fact Revenue'[Gross Service Charge USD] =
+        IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[gross_service_charge]))
+    MEASURE 'Fact Revenue'[Contractual Adjustments USD] =
+        IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[contractual_adjustment]))
+    MEASURE 'Fact Revenue'[Modeled Recognized Revenue USD] =
+        IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[recognized_revenue]))
+    MEASURE 'Model Status'[Dated Cash Collections USD] = BLANK()
+    MEASURE 'Model Status'[ICU Coverage Status] = IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()), "Modeled", "Unavailable")
+    MEASURE 'Model Status'[Diagnosis Coverage Status] = IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), "Modeled", "Unavailable")
+    MEASURE 'Model Status'[Recognition Coverage Status] = IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), "Modeled", "Unavailable")
+    MEASURE 'Model Status'[Dated Cash Coverage Status] = "Unavailable: payment timestamps absent"
+
+EVALUATE
+    ROW("Admissions", [Admissions], "Occupancy", [Bed Occupancy Rate], "Readmissions 30D", [Unplanned 30D Readmission Rate])

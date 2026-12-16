@@ -1,0 +1,14 @@
+table 'Dim Bed Service'
+	lineageTag: 2cb732a6-32b5-53f6-81d8-d68327530f54
+
+	column service_level
+		dataType: string
+		isKey
+		lineageTag: 43afdbc0-da78-5fb5-b4ed-8f637ca4e41c
+		summarizeBy: none
+		sourceColumn: service_level
+
+	partition 'Dim Bed Service' = m
+		mode: import
+		source = fxMedInsightView("dim_bed_service", {{"service_level", type text}})
+

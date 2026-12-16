@@ -1,0 +1,283 @@
+{
+  "status": "passed",
+  "phase": "complete",
+  "schema": "medinsight",
+  "tables": {
+    "patients": {
+      "csv_rows": 10000,
+      "csv_sha256": "0fc5d851efceb319f4c1b936b0e223ee612e855077ea5ab0dd6de359c11ea9da",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 10000,
+        "database_rows": 10000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 10000,
+        "database_rows": 10000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "departments": {
+      "csv_rows": 8,
+      "csv_sha256": "88d81a82e9f5d7b9883a79f12cae93837e81cef8911625c8918338ce4b040f28",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 8,
+        "database_rows": 8,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 8,
+        "database_rows": 8,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "doctors": {
+      "csv_rows": 100,
+      "csv_sha256": "184fb6d24290e5f63578c0c4243dfc0365c67b1b0b645911b089113d58f6be0d",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 100,
+        "database_rows": 100,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 100,
+        "database_rows": 100,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "beds": {
+      "csv_rows": 250,
+      "csv_sha256": "e0e333c85997c3e3961cebc5551b83e8cd1bf6ae1758cc66e10c043ceb22485e",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 250,
+        "database_rows": 250,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 250,
+        "database_rows": 250,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "admissions": {
+      "csv_rows": 15000,
+      "csv_sha256": "1fc978bad81569fccf00779bd16499e77f458095f7211a68c6de5f4464b9bca1",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "appointments": {
+      "csv_rows": 49500,
+      "csv_sha256": "8c458829f157d03a6793bca7d64603748ee0fd303549cb520434481f335ff49b",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 49500,
+        "database_rows": 49500,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 49500,
+        "database_rows": 49500,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "bed_allocations": {
+      "csv_rows": 15000,
+      "csv_sha256": "d1ae21d0d172fc883acd7dfeed5006c0f0a6c72ff8ad960d7a5bca87ffd56720",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "billing": {
+      "csv_rows": 15000,
+      "csv_sha256": "d8c68d6e8b3e0c5240621cf80f7c917917ffc5e3c589078df892dc85a78ed02a",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "feedback": {
+      "csv_rows": 8000,
+      "csv_sha256": "21e80108341ce6243decc80789a1e47eaac2548e82e666357bdc564f1619a7f2",
+      "invalid_source_rows": 0,
+      "before": {
+        "staged_rows": 8000,
+        "database_rows": 8000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 8000,
+        "database_rows": 8000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    }
+  },
+  "database_checks": {
+    "foreign_keys_and_deferred_constraints": 0,
+    "admissions_missing_allocation_or_bill": 0,
+    "allocation_department_or_timestamp_mismatch": 0,
+    "overlap_or_insufficient_bed_turnover": 0,
+    "billing_or_feedback_at_or_before_discharge": 0,
+    "overlapping_inpatient_and_outpatient_encounters": 0
+  },
+  "views": {
+    "v_admission_details": 15000,
+    "v_appointment_details": 49500,
+    "v_bed_occupancy_intervals": 15000
+  },
+  "model_inputs": {
+    "bed_designations": {
+      "csv_rows": 250,
+      "csv_sha256": "9df308d6eb8b94ddd371939aed0168ff23101945bfaa298138e7f3cdd95c9a1b",
+      "before": {
+        "staged_rows": 250,
+        "database_rows": 250,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 250,
+        "database_rows": 250,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "diagnoses": {
+      "csv_rows": 16,
+      "csv_sha256": "3c7e54c4bc946793aba8ce69d56d19832b5df9ba0b3e09a1023abfb31c69727a",
+      "before": {
+        "staged_rows": 16,
+        "database_rows": 16,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 16,
+        "database_rows": 16,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "admission_diagnoses": {
+      "csv_rows": 15000,
+      "csv_sha256": "45b3e2aa7651b86bdf915d21f34cccd989f6a79efc9284633d39c88b86cd7607",
+      "before": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    },
+    "revenue_recognition": {
+      "csv_rows": 15000,
+      "csv_sha256": "178bc74162501473f545a137b863d3926aeacb6ceafe20496cfbb5170294e01b",
+      "before": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      },
+      "rows_written_in_transaction": 0,
+      "after": {
+        "staged_rows": 15000,
+        "database_rows": 15000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "mismatched_rows": 0
+      }
+    }
+  },
+  "database": "medinsight",
+  "committed_rows_written": 0,
+  "verified_database_rows": 112858,
+  "verified_model_input_rows": 30266,
+  "committed_model_input_writes": 0
+}

@@ -1,0 +1,6 @@
+stay_band,eligible_discharges,unplanned_readmissions,rate_30d_pct
+01 Under 2 days,983,94,9.56
+02 2–<5 days,3986,425,10.66
+03 5–<10 days,5096,515,10.11
+04 10–<20 days,3330,378,11.35
+05 20+ days,606,47,7.76

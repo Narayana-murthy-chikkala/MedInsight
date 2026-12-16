@@ -1,0 +1,129 @@
+table 'Fact Appointments'
+	lineageTag: 47481700-e9bb-5852-a548-00d2157a7010
+
+	measure 'Scheduled Appointments' = IF(NOT ISFILTERED('Dim Diagnosis'), COALESCE(COUNTROWS('Fact Appointments'), 0))
+		formatString: #,0
+		displayFolder: Appointments
+		lineageTag: efe9c968-2096-54e2-adb4-f946c8a3aea2
+
+	measure 'Completed Appointments' = CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "Completed"))
+		formatString: #,0
+		displayFolder: Appointments
+		lineageTag: 9623f699-dfb8-53f4-ad57-cefd7d6e1848
+
+	measure 'Appointment Completion Rate' = DIVIDE([Completed Appointments], [Scheduled Appointments])
+		formatString: 0.00%
+		displayFolder: Appointments
+		lineageTag: 36fd9031-6488-50d4-9933-5d2833fc76e9
+
+	measure 'Cancelled Appointments' = CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "Cancelled"))
+		formatString: #,0
+		displayFolder: Appointments
+		lineageTag: e8105c33-5fc7-5cb9-b7da-9665bb51b51f
+
+	measure 'No-show Appointments' = CALCULATE([Scheduled Appointments], KEEPFILTERS('Fact Appointments'[status] = "No-show"))
+		formatString: #,0
+		displayFolder: Appointments
+		lineageTag: d5b41929-09ed-5f0f-8e06-ea2f29eca85a
+
+	measure 'Appointment Cancellation Rate' = DIVIDE([Cancelled Appointments], [Scheduled Appointments])
+		formatString: 0.00%
+		displayFolder: Appointments
+		lineageTag: c211d265-21a3-5eed-af0d-3b32f1a0cb1e
+
+	measure 'Appointment No-show Rate' = DIVIDE([No-show Appointments], [Scheduled Appointments])
+		formatString: 0.00%
+		displayFolder: Appointments
+		lineageTag: 48f295b9-88bd-558a-83cb-2590d70f67d0
+
+	measure 'Mean Clinic Wait Minutes' = IF([Completed Appointments] > 0, CALCULATE(AVERAGE('Fact Appointments'[wait_minutes]), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: 454fb046-8810-5547-a20a-3aa64df75416
+
+	measure 'Median Clinic Wait Minutes' = IF([Completed Appointments] > 0, CALCULATE(MEDIAN('Fact Appointments'[wait_minutes]), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: bc82d7f7-bad2-5a65-b4c3-40a454e73c02
+
+	measure 'P90 Clinic Wait Minutes' = IF([Completed Appointments] > 0, CALCULATE(PERCENTILE.INC('Fact Appointments'[wait_minutes], 0.9), KEEPFILTERS('Fact Appointments'[status] = "Completed")))
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: 88ef1b44-3c35-532f-a6a2-4136eb744503
+
+	measure 'Doctor Recorded Encounters' = IF(NOT ISBLANK([Completed Appointments]), [Admissions] + [Completed Appointments])
+		formatString: #,0
+		displayFolder: Department and doctor performance
+		lineageTag: 6f772bed-2301-53da-a1fe-83b06a976155
+
+	column appointment_id
+		dataType: string
+		isHidden
+		lineageTag: 9beed9ae-7294-5bd5-97a1-94a34f6a50b6
+		summarizeBy: none
+		sourceColumn: appointment_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 1bd46157-95bd-5629-9344-bdb27c5f23c9
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: 0d88cdba-331c-59f4-96ae-56c921d64363
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: d7cd70f5-8c33-5ae8-aaa5-d3b557d483b5
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: f8b60045-0393-5af7-95d5-db85c08aa5fd
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column appointment_type
+		dataType: string
+		lineageTag: 56fc4cf9-1984-53f3-b1cc-935a83cba930
+		summarizeBy: none
+		sourceColumn: appointment_type
+
+	column booking_channel
+		dataType: string
+		lineageTag: 2f2057d3-4b9c-5cec-b8dd-f7a8bd40d64b
+		summarizeBy: none
+		sourceColumn: booking_channel
+
+	column status
+		dataType: string
+		lineageTag: 6dd6c38c-4bbe-517a-ae57-9ac7cbd5b8be
+		summarizeBy: none
+		sourceColumn: status
+
+	column wait_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fc9cb26-f0e6-5865-9ab5-04d20aaa673f
+		summarizeBy: none
+		sourceColumn: wait_minutes
+
+	partition 'Fact Appointments' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_appointments", {
+				    {"appointment_id", type text}, {"event_date", type date}, {"patient_id", type text}, {"department_id", type text},
+				    {"doctor_id", type text}, {"appointment_type", type text}, {"booking_channel", type text}, {"status", type text}, {"wait_minutes", Int64.Type}
+				})
+

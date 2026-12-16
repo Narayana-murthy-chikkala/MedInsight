@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 160.48657558989018,
+        "y": 538.66286652443375
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 1745.5051180653372
+          },
+          "nodeIndex": "Dim Bed Service",
+          "nodeLineageTag": "2cb732a6-32b5-53f6-81d8-d68327530f54",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 395.7420779658421,
+            "y": 853.18626254969092
+          },
+          "nodeIndex": "Dim Date",
+          "nodeLineageTag": "296b1669-e91c-592f-94f1-99988983d8d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 539.1072347184604,
+            "y": 1206.6951800295383
+          },
+          "nodeIndex": "Dim Department",
+          "nodeLineageTag": "8a487973-26cd-5616-9a45-21057ef9efaf",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 818.49786875811765,
+            "y": -50
+          },
+          "nodeIndex": "Dim Diagnosis",
+          "nodeLineageTag": "cfaf7d22-333c-5707-87a6-1e93a0cb707d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1117.2940804566679,
+            "y": 846.45396573557912
+          },
+          "nodeIndex": "Dim Doctor",
+          "nodeLineageTag": "59a84f6d-1738-56ec-b595-fbeb97de69e0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1367.8723926077637,
+            "y": 478.8797304888094
+          },
+          "nodeIndex": "Dim Patient",
+          "nodeLineageTag": "aa925938-692f-520f-a34f-2d8147c38818",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 603.57537614834428,
+            "y": 496.03388295172795
+          },
+          "nodeIndex": "Fact Admissions",
+          "nodeLineageTag": "e4b1929b-fee8-5c34-8bfe-3567205acd17",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 825.02368441347642,
+            "y": 1042.2946961979196
+          },
+          "nodeIndex": "Fact Appointments",
+          "nodeLineageTag": "47481700-e9bb-5852-a548-00d2157a7010",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 271.09521987809364,
+            "y": 1390.2165989828584
+          },
+          "nodeIndex": "Fact Bed Days",
+          "nodeLineageTag": "14f3d484-ac48-50a4-b378-36e97cb2e462",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 683.1572354194509,
+            "y": 138.88666113398722
+          },
+          "nodeIndex": "Fact Billing",
+          "nodeLineageTag": "208c9772-d417-589e-9e0e-c7b3c57ac13d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1078.0815788368377,
+            "y": 133.44624134182527
+          },
+          "nodeIndex": "Fact Feedback",
+          "nodeLineageTag": "c9f74372-01c3-5a43-a284-daf0166c2eb6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 972.94973124957573,
+            "y": 490.57820004864811
+          },
+          "nodeIndex": "Fact Readmissions",
+          "nodeLineageTag": "6adb545f-60da-5dd8-922c-ef6fee5c2861",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 313.79606614566421,
+            "y": 291.46594514893468
+          },
+          "nodeIndex": "Fact Revenue",
+          "nodeLineageTag": "ae54d72e-13f5-55d8-96ea-e137dd0d90e1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1601.8723926077637,
+            "y": 799.75255903266861
+          },
+          "nodeIndex": "Model Status",
+          "nodeLineageTag": "790652d3-6c0f-58f1-a3c5-d013cb0feed4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823205,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

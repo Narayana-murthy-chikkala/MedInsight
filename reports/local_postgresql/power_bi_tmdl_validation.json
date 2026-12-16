@@ -1,0 +1,9 @@
+﻿{
+    "status":  "passed",
+    "validation":  "Deserialized using the Microsoft Tabular model serializer from installed Power BI Desktop",
+    "compatibility_level":  1606,
+    "import_partitions":  14,
+    "relationships":  32,
+    "exact_measure_expressions":  72,
+    "dax_engine_execution":  "not_run"
+}

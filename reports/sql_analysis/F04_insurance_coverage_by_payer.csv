@@ -1,0 +1,4 @@
+payer_type,bills,gross_billed_usd,covered_usd,patient_responsibility_usd,covered_share_pct
+Commercial,8708,131917864.13,106951659.19,24966204.94,81.07
+Public,4365,66279803.56,58402335.99,7877467.57,88.11
+Self-pay,1641,25514849.99,0.00,25514849.99,0.00

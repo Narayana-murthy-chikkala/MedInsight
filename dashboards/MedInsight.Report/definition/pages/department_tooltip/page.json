@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "department_tooltip",
+  "displayName": "Department Snapshot",
+  "displayOption": "FitToPage",
+  "height": 216,
+  "width": 384,
+  "pageBinding": {
+    "name": "DepartmentTooltip",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "DepartmentTooltipField"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF4F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

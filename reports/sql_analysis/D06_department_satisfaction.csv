@@ -1,0 +1,9 @@
+department_name,discharged_stays,survey_responses,survey_coverage_pct,mean_rating,favorable_response_pct
+Pediatrics,1406,745,52.99,3.84,66.71
+Orthopedics,1896,996,52.53,3.61,57.83
+Oncology,1126,574,50.98,3.57,56.79
+General Surgery,2249,1143,50.82,3.54,53.28
+Cardiology,1823,928,50.91,3.52,53.45
+Emergency Medicine,2890,1501,51.94,3.48,50.83
+Neurology,1004,548,54.58,3.41,47.08
+General Medicine,2381,1300,54.60,3.40,47.85

@@ -1,0 +1,1079 @@
+{
+    "status":  "passed",
+    "database":  "medinsight",
+    "source":  "Local PostgreSQL medinsight_powerbi views imported into Power BI Desktop",
+    "desktop_version":  "2.161.732.0",
+    "project":  "dashboards/MedInsight.pbip",
+    "executed_at_utc":  "2026-12-15T13:19:32.5525570Z",
+    "appointments_imported":  49500,
+    "admissions_imported":  15000,
+    "import_table_counts_passed":  14,
+    "import_table_counts":  [
+                                {
+                                    "table":  "Dim Date",
+                                    "desktop_imported_rows":  731,
+                                    "postgresql_rows":  731,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Dim Department",
+                                    "desktop_imported_rows":  8,
+                                    "postgresql_rows":  8,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Dim Patient",
+                                    "desktop_imported_rows":  10000,
+                                    "postgresql_rows":  10000,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Dim Doctor",
+                                    "desktop_imported_rows":  100,
+                                    "postgresql_rows":  100,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Dim Diagnosis",
+                                    "desktop_imported_rows":  17,
+                                    "postgresql_rows":  17,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Dim Bed Service",
+                                    "desktop_imported_rows":  3,
+                                    "postgresql_rows":  3,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Admissions",
+                                    "desktop_imported_rows":  15000,
+                                    "postgresql_rows":  15000,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Appointments",
+                                    "desktop_imported_rows":  49500,
+                                    "postgresql_rows":  49500,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Bed Days",
+                                    "desktop_imported_rows":  8772,
+                                    "postgresql_rows":  8772,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Readmissions",
+                                    "desktop_imported_rows":  14775,
+                                    "postgresql_rows":  14775,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Feedback",
+                                    "desktop_imported_rows":  7735,
+                                    "postgresql_rows":  7735,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Billing",
+                                    "desktop_imported_rows":  14714,
+                                    "postgresql_rows":  14714,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Fact Revenue",
+                                    "desktop_imported_rows":  14775,
+                                    "postgresql_rows":  14775,
+                                    "status":  "PASS"
+                                },
+                                {
+                                    "table":  "Model Status",
+                                    "desktop_imported_rows":  1,
+                                    "postgresql_rows":  1,
+                                    "status":  "PASS"
+                                }
+                            ],
+    "kpi_result_set_rows":  [
+                                47,
+                                24,
+                                8,
+                                16
+                            ],
+    "checks_passed":  47,
+    "checks":  [
+                   {
+                       "Check number":  1,
+                       "Check":  "Admissions",
+                       "Expected":  15000,
+                       "Actual":  15000,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  2,
+                       "Check":  "Distinct admitted patients",
+                       "Expected":  7568,
+                       "Actual":  7568,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  3,
+                       "Check":  "Unplanned admissions",
+                       "Expected":  10541,
+                       "Actual":  10541,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  4,
+                       "Check":  "Scheduled appointments",
+                       "Expected":  49500,
+                       "Actual":  49500,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  5,
+                       "Check":  "Completed appointments",
+                       "Expected":  40657,
+                       "Actual":  40657,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  6,
+                       "Check":  "Cancelled appointments",
+                       "Expected":  5414,
+                       "Actual":  5414,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  7,
+                       "Check":  "No-show appointments",
+                       "Expected":  3429,
+                       "Actual":  3429,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  8,
+                       "Check":  "Median admission wait",
+                       "Expected":  67,
+                       "Actual":  67,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  9,
+                       "Check":  "Median clinic wait",
+                       "Expected":  13,
+                       "Actual":  13,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  10,
+                       "Check":  "Occupied seconds",
+                       "Expected":  10387675620,
+                       "Actual":  10387675620,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  11,
+                       "Check":  "Capacity seconds",
+                       "Expected":  15789600000,
+                       "Actual":  15789600000,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  12,
+                       "Check":  "Bed occupancy",
+                       "Expected":  0.65788085955312359,
+                       "Actual":  0.65788085955312359,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  13,
+                       "Check":  "Index discharges",
+                       "Expected":  14775,
+                       "Actual":  14775,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  14,
+                       "Check":  "Median stay days",
+                       "Expected":  6.61875,
+                       "Actual":  6.61875,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  15,
+                       "Check":  "Survey responses",
+                       "Expected":  7735,
+                       "Actual":  7735,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  16,
+                       "Check":  "Mean rating",
+                       "Expected":  3.5348416289592759,
+                       "Actual":  3.5348416289592759,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  17,
+                       "Check":  "Favorable responses",
+                       "Expected":  4147,
+                       "Actual":  4147,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  18,
+                       "Check":  "Gross billed cents",
+                       "Expected":  22371251768,
+                       "Actual":  22371251768,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  19,
+                       "Check":  "Treatment billed cents",
+                       "Expected":  8583956899,
+                       "Actual":  8583956899,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  20,
+                       "Check":  "Assigned coverage cents",
+                       "Expected":  16535399518,
+                       "Actual":  16535399518,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  21,
+                       "Check":  "Patient paid cents",
+                       "Expected":  4389708983,
+                       "Actual":  4389708983,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  22,
+                       "Check":  "Outstanding cents",
+                       "Expected":  1446143267,
+                       "Actual":  1446143267,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  23,
+                       "Check":  "Eligible 7D",
+                       "Expected":  14578,
+                       "Actual":  14578,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  24,
+                       "Check":  "Readmitted 7D",
+                       "Expected":  457,
+                       "Actual":  457,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  25,
+                       "Check":  "Readmission rate 7D",
+                       "Expected":  0.03134860749073947,
+                       "Actual":  0.03134860749073947,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  26,
+                       "Check":  "Eligible 30D",
+                       "Expected":  14001,
+                       "Actual":  14001,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  27,
+                       "Check":  "Readmitted 30D",
+                       "Expected":  1459,
+                       "Actual":  1459,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  28,
+                       "Check":  "Readmission rate 30D",
+                       "Expected":  0.10420684236840226,
+                       "Actual":  0.10420684236840226,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  29,
+                       "Check":  "ICU occupancy",
+                       "Expected":  0.79173284947053757,
+                       "Actual":  0.79173284947053757,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  30,
+                       "Check":  "Recognized events",
+                       "Expected":  14775,
+                       "Actual":  14775,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  31,
+                       "Check":  "Recognition cents",
+                       "Expected":  19882652318,
+                       "Actual":  19882652318,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  32,
+                       "Check":  "Adjustment cents",
+                       "Expected":  2577641169,
+                       "Actual":  2577641169,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  33,
+                       "Check":  "SQL total admissions",
+                       "Expected":  15000,
+                       "Actual":  15000,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  34,
+                       "Check":  "SQL occupied seconds",
+                       "Expected":  10387675620,
+                       "Actual":  10387675620,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  35,
+                       "Check":  "SQL 7D eligible",
+                       "Expected":  14578,
+                       "Actual":  14578,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  36,
+                       "Check":  "SQL 7D returns",
+                       "Expected":  457,
+                       "Actual":  457,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  37,
+                       "Check":  "SQL 30D eligible",
+                       "Expected":  14001,
+                       "Actual":  14001,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  38,
+                       "Check":  "SQL 30D returns",
+                       "Expected":  1459,
+                       "Actual":  1459,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  39,
+                       "Check":  "SQL modeled recognition cents",
+                       "Expected":  19882652318,
+                       "Actual":  19882652318,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  40,
+                       "Check":  "SQL model ICU occupancy",
+                       "Expected":  0.79170000000000007,
+                       "Actual":  0.79173284947053757,
+                       "Expected rows":  1,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  41,
+                       "Check":  "SQL diagnosis-specific eligibility and returns",
+                       "Expected":  16,
+                       "Actual":  16,
+                       "Expected rows":  16,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  42,
+                       "Check":  "SQL mom_growth monthly contexts",
+                       "Expected":  24,
+                       "Actual":  24,
+                       "Expected rows":  24,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  43,
+                       "Check":  "SQL yoy_growth monthly contexts",
+                       "Expected":  24,
+                       "Actual":  24,
+                       "Expected rows":  24,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  44,
+                       "Check":  "SQL rolling_3m_average monthly contexts",
+                       "Expected":  24,
+                       "Actual":  24,
+                       "Expected rows":  24,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  45,
+                       "Check":  "SQL monthly bed occupancy",
+                       "Expected":  24,
+                       "Actual":  24,
+                       "Expected rows":  24,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  46,
+                       "Check":  "SQL monthly recognition",
+                       "Expected":  24,
+                       "Actual":  24,
+                       "Expected rows":  24,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Check number":  47,
+                       "Check":  "SQL department admission and occupancy ranks",
+                       "Expected":  8,
+                       "Actual":  8,
+                       "Expected rows":  8,
+                       "Differences":  0,
+                       "Status":  "PASS"
+                   }
+               ],
+    "monthly":  [
+                    {
+                        "MonthKey":  202401,
+                        "MoMGrowthExpected":  null,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  null,
+                        "OccupancyExpected":  0.5965313620071685,
+                        "RecognitionUSDExpected":  6428113.95,
+                        "MoMGrowthActual":  null,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  null,
+                        "OccupancyActual":  0.5965313620071685,
+                        "RecognitionUSDActual":  6428113.95
+                    },
+                    {
+                        "MonthKey":  202402,
+                        "MoMGrowthExpected":  -0.054469273743016758,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  null,
+                        "OccupancyExpected":  0.78255229885057476,
+                        "RecognitionUSDExpected":  9141192.17,
+                        "MoMGrowthActual":  -0.054469273743016758,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  null,
+                        "OccupancyActual":  0.78255229885057476,
+                        "RecognitionUSDActual":  9141192.17
+                    },
+                    {
+                        "MonthKey":  202403,
+                        "MoMGrowthExpected":  -0.038404726735598228,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  681.33333333333337,
+                        "OccupancyExpected":  0.68688799283154123,
+                        "RecognitionUSDExpected":  9287487.9,
+                        "MoMGrowthActual":  -0.038404726735598228,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  681.33333333333337,
+                        "OccupancyActual":  0.68688799283154123,
+                        "RecognitionUSDActual":  9287487.9
+                    },
+                    {
+                        "MonthKey":  202404,
+                        "MoMGrowthExpected":  -0.1152073732718894,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  634.66666666666663,
+                        "OccupancyExpected":  0.66097629629629628,
+                        "RecognitionUSDExpected":  8066553.57,
+                        "MoMGrowthActual":  -0.1152073732718894,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  634.66666666666663,
+                        "OccupancyActual":  0.66097629629629628,
+                        "RecognitionUSDActual":  8066553.57
+                    },
+                    {
+                        "MonthKey":  202405,
+                        "MoMGrowthExpected":  -0.072916666666666671,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  587,
+                        "OccupancyExpected":  0.57833333333333337,
+                        "RecognitionUSDExpected":  8005295.92,
+                        "MoMGrowthActual":  -0.072916666666666671,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  587,
+                        "OccupancyActual":  0.57833333333333337,
+                        "RecognitionUSDActual":  8005295.92
+                    },
+                    {
+                        "MonthKey":  202406,
+                        "MoMGrowthExpected":  -0.14794007490636704,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  521.66666666666663,
+                        "OccupancyExpected":  0.5320812962962963,
+                        "RecognitionUSDExpected":  6442371.33,
+                        "MoMGrowthActual":  -0.14794007490636704,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  521.66666666666663,
+                        "OccupancyActual":  0.5320812962962963,
+                        "RecognitionUSDActual":  6442371.33
+                    },
+                    {
+                        "MonthKey":  202407,
+                        "MoMGrowthExpected":  0.030769230769230771,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  486,
+                        "OccupancyExpected":  0.48824811827956988,
+                        "RecognitionUSDExpected":  6573032.9,
+                        "MoMGrowthActual":  0.030769230769230771,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  486,
+                        "OccupancyActual":  0.48824811827956988,
+                        "RecognitionUSDActual":  6573032.9
+                    },
+                    {
+                        "MonthKey":  202408,
+                        "MoMGrowthExpected":  0.11727078891257996,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  482.66666666666669,
+                        "OccupancyExpected":  0.51938512544802873,
+                        "RecognitionUSDExpected":  6653554.12,
+                        "MoMGrowthActual":  0.11727078891257996,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  482.66666666666669,
+                        "OccupancyActual":  0.51938512544802873,
+                        "RecognitionUSDActual":  6653554.12
+                    },
+                    {
+                        "MonthKey":  202409,
+                        "MoMGrowthExpected":  0,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  505.66666666666669,
+                        "OccupancyExpected":  0.56027620370370368,
+                        "RecognitionUSDExpected":  6784687.82,
+                        "MoMGrowthActual":  0,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  505.66666666666669,
+                        "OccupancyActual":  0.56027620370370368,
+                        "RecognitionUSDActual":  6784687.82
+                    },
+                    {
+                        "MonthKey":  202410,
+                        "MoMGrowthExpected":  0.21564885496183206,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  561.66666666666663,
+                        "OccupancyExpected":  0.67533539426523292,
+                        "RecognitionUSDExpected":  8612667.41,
+                        "MoMGrowthActual":  0.21564885496183206,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  561.66666666666663,
+                        "OccupancyActual":  0.67533539426523292,
+                        "RecognitionUSDActual":  8612667.41
+                    },
+                    {
+                        "MonthKey":  202411,
+                        "MoMGrowthExpected":  0.0031397174254317113,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  600,
+                        "OccupancyExpected":  0.68841120370370368,
+                        "RecognitionUSDExpected":  8044024.86,
+                        "MoMGrowthActual":  0.0031397174254317113,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  600,
+                        "OccupancyActual":  0.68841120370370368,
+                        "RecognitionUSDActual":  8044024.86
+                    },
+                    {
+                        "MonthKey":  202412,
+                        "MoMGrowthExpected":  0.30203442879499215,
+                        "YoYGrowthExpected":  null,
+                        "RollingAdmissionsExpected":  702.66666666666663,
+                        "OccupancyExpected":  0.82078548387096772,
+                        "RecognitionUSDExpected":  10773561.46,
+                        "MoMGrowthActual":  0.30203442879499215,
+                        "YoYGrowthActual":  null,
+                        "RollingAdmissionsActual":  702.66666666666663,
+                        "OccupancyActual":  0.82078548387096772,
+                        "RecognitionUSDActual":  10773561.46
+                    },
+                    {
+                        "MonthKey":  202501,
+                        "MoMGrowthExpected":  -0.097355769230769232,
+                        "YoYGrowthExpected":  0.048882681564245807,
+                        "RollingAdmissionsExpected":  740.66666666666663,
+                        "OccupancyExpected":  0.81857508960573477,
+                        "RecognitionUSDExpected":  10331376.8,
+                        "MoMGrowthActual":  -0.097355769230769232,
+                        "YoYGrowthActual":  0.048882681564245807,
+                        "RollingAdmissionsActual":  740.66666666666663,
+                        "OccupancyActual":  0.81857508960573477,
+                        "RecognitionUSDActual":  10331376.8
+                    },
+                    {
+                        "MonthKey":  202502,
+                        "MoMGrowthExpected":  -0.045272969374167776,
+                        "YoYGrowthExpected":  0.059084194977843424,
+                        "RollingAdmissionsExpected":  766.66666666666663,
+                        "OccupancyExpected":  0.82406626984126985,
+                        "RecognitionUSDExpected":  9346796.34,
+                        "MoMGrowthActual":  -0.045272969374167776,
+                        "YoYGrowthActual":  0.059084194977843424,
+                        "RollingAdmissionsActual":  766.66666666666663,
+                        "OccupancyActual":  0.82406626984126985,
+                        "RecognitionUSDActual":  9346796.34
+                    },
+                    {
+                        "MonthKey":  202503,
+                        "MoMGrowthExpected":  -0.085076708507670851,
+                        "YoYGrowthExpected":  0.0076804915514592934,
+                        "RollingAdmissionsExpected":  708,
+                        "OccupancyExpected":  0.70673611111111112,
+                        "RecognitionUSDExpected":  9412161.16,
+                        "MoMGrowthActual":  -0.085076708507670851,
+                        "YoYGrowthActual":  0.0076804915514592934,
+                        "RollingAdmissionsActual":  708,
+                        "OccupancyActual":  0.70673611111111112,
+                        "RecognitionUSDActual":  9412161.16
+                    },
+                    {
+                        "MonthKey":  202504,
+                        "MoMGrowthExpected":  0.007621951219512195,
+                        "YoYGrowthExpected":  0.14756944444444445,
+                        "RollingAdmissionsExpected":  678,
+                        "OccupancyExpected":  0.72349324074074073,
+                        "RecognitionUSDExpected":  8737936.7,
+                        "MoMGrowthActual":  0.007621951219512195,
+                        "YoYGrowthActual":  0.14756944444444445,
+                        "RollingAdmissionsActual":  678,
+                        "OccupancyActual":  0.72349324074074073,
+                        "RecognitionUSDActual":  8737936.7
+                    },
+                    {
+                        "MonthKey":  202505,
+                        "MoMGrowthExpected":  -0.10136157337367625,
+                        "YoYGrowthExpected":  0.11235955056179775,
+                        "RollingAdmissionsExpected":  637,
+                        "OccupancyExpected":  0.64707956989247317,
+                        "RecognitionUSDExpected":  8533804.69,
+                        "MoMGrowthActual":  -0.10136157337367625,
+                        "YoYGrowthActual":  0.11235955056179775,
+                        "RollingAdmissionsActual":  637,
+                        "OccupancyActual":  0.64707956989247317,
+                        "RecognitionUSDActual":  8533804.69
+                    },
+                    {
+                        "MonthKey":  202506,
+                        "MoMGrowthExpected":  -0.11279461279461279,
+                        "YoYGrowthExpected":  0.15824175824175823,
+                        "RollingAdmissionsExpected":  594,
+                        "OccupancyExpected":  0.54849787037037034,
+                        "RecognitionUSDExpected":  7309570.51,
+                        "MoMGrowthActual":  -0.11279461279461279,
+                        "YoYGrowthActual":  0.15824175824175823,
+                        "RollingAdmissionsActual":  594,
+                        "OccupancyActual":  0.54849787037037034,
+                        "RecognitionUSDActual":  7309570.51
+                    },
+                    {
+                        "MonthKey":  202507,
+                        "MoMGrowthExpected":  0.094876660341555979,
+                        "YoYGrowthExpected":  0.2302771855010661,
+                        "RollingAdmissionsExpected":  566,
+                        "OccupancyExpected":  0.56830474910394269,
+                        "RecognitionUSDExpected":  7488837.3,
+                        "MoMGrowthActual":  0.094876660341555979,
+                        "YoYGrowthActual":  0.2302771855010661,
+                        "RollingAdmissionsActual":  566,
+                        "OccupancyActual":  0.56830474910394269,
+                        "RecognitionUSDActual":  7488837.3
+                    },
+                    {
+                        "MonthKey":  202508,
+                        "MoMGrowthExpected":  -0.090121317157712308,
+                        "YoYGrowthExpected":  0.0019083969465648854,
+                        "RollingAdmissionsExpected":  543,
+                        "OccupancyExpected":  0.58414560931899639,
+                        "RecognitionUSDExpected":  6920640.39,
+                        "MoMGrowthActual":  -0.090121317157712308,
+                        "YoYGrowthActual":  0.0019083969465648854,
+                        "RollingAdmissionsActual":  543,
+                        "OccupancyActual":  0.58414560931899639,
+                        "RecognitionUSDActual":  6920640.39
+                    },
+                    {
+                        "MonthKey":  202509,
+                        "MoMGrowthExpected":  0.07047619047619047,
+                        "YoYGrowthExpected":  0.072519083969465645,
+                        "RollingAdmissionsExpected":  554.66666666666663,
+                        "OccupancyExpected":  0.5636052777777778,
+                        "RecognitionUSDExpected":  7676955.81,
+                        "MoMGrowthActual":  0.07047619047619047,
+                        "YoYGrowthActual":  0.072519083969465645,
+                        "RollingAdmissionsActual":  554.66666666666663,
+                        "OccupancyActual":  0.5636052777777778,
+                        "RecognitionUSDActual":  7676955.81
+                    },
+                    {
+                        "MonthKey":  202510,
+                        "MoMGrowthExpected":  0.15302491103202848,
+                        "YoYGrowthExpected":  0.01726844583987441,
+                        "RollingAdmissionsExpected":  578.33333333333337,
+                        "OccupancyExpected":  0.66406702508960569,
+                        "RecognitionUSDExpected":  8160594.97,
+                        "MoMGrowthActual":  0.15302491103202848,
+                        "YoYGrowthActual":  0.01726844583987441,
+                        "RollingAdmissionsActual":  578.33333333333337,
+                        "OccupancyActual":  0.66406702508960569,
+                        "RecognitionUSDActual":  8160594.97
+                    },
+                    {
+                        "MonthKey":  202511,
+                        "MoMGrowthExpected":  0.125,
+                        "YoYGrowthExpected":  0.14084507042253522,
+                        "RollingAdmissionsExpected":  646.33333333333337,
+                        "OccupancyExpected":  0.75470759259259257,
+                        "RecognitionUSDExpected":  9564423.88,
+                        "MoMGrowthActual":  0.125,
+                        "YoYGrowthActual":  0.14084507042253522,
+                        "RollingAdmissionsActual":  646.33333333333337,
+                        "OccupancyActual":  0.75470759259259257,
+                        "RecognitionUSDActual":  9564423.88
+                    },
+                    {
+                        "MonthKey":  202512,
+                        "MoMGrowthExpected":  0.12345679012345678,
+                        "YoYGrowthExpected":  -0.015625,
+                        "RollingAdmissionsExpected":  732,
+                        "OccupancyExpected":  0.81273234767025093,
+                        "RecognitionUSDExpected":  10530881.22,
+                        "MoMGrowthActual":  0.12345679012345678,
+                        "YoYGrowthActual":  -0.015625,
+                        "RollingAdmissionsActual":  732,
+                        "OccupancyActual":  0.81273234767025093,
+                        "RecognitionUSDActual":  10530881.22
+                    }
+                ],
+    "department":  [
+                       {
+                           "DepartmentKey":  "D000001",
+                           "AdmissionRankExpected":  1,
+                           "OccupancyRankExpected":  7,
+                           "AdmissionRankActual":  1,
+                           "OccupancyRankActual":  7
+                       },
+                       {
+                           "DepartmentKey":  "D000002",
+                           "AdmissionRankExpected":  2,
+                           "OccupancyRankExpected":  4,
+                           "AdmissionRankActual":  2,
+                           "OccupancyRankActual":  4
+                       },
+                       {
+                           "DepartmentKey":  "D000003",
+                           "AdmissionRankExpected":  5,
+                           "OccupancyRankExpected":  6,
+                           "AdmissionRankActual":  5,
+                           "OccupancyRankActual":  6
+                       },
+                       {
+                           "DepartmentKey":  "D000004",
+                           "AdmissionRankExpected":  4,
+                           "OccupancyRankExpected":  3,
+                           "AdmissionRankActual":  4,
+                           "OccupancyRankActual":  3
+                       },
+                       {
+                           "DepartmentKey":  "D000005",
+                           "AdmissionRankExpected":  6,
+                           "OccupancyRankExpected":  8,
+                           "AdmissionRankActual":  6,
+                           "OccupancyRankActual":  8
+                       },
+                       {
+                           "DepartmentKey":  "D000006",
+                           "AdmissionRankExpected":  8,
+                           "OccupancyRankExpected":  5,
+                           "AdmissionRankActual":  8,
+                           "OccupancyRankActual":  5
+                       },
+                       {
+                           "DepartmentKey":  "D000007",
+                           "AdmissionRankExpected":  3,
+                           "OccupancyRankExpected":  2,
+                           "AdmissionRankActual":  3,
+                           "OccupancyRankActual":  2
+                       },
+                       {
+                           "DepartmentKey":  "D000008",
+                           "AdmissionRankExpected":  7,
+                           "OccupancyRankExpected":  1,
+                           "AdmissionRankActual":  7,
+                           "OccupancyRankActual":  1
+                       }
+                   ],
+    "diagnosis":  [
+                      {
+                          "DiagnosisKey":  "SIM-CAR-1",
+                          "Eligibility7DExpected":  1034,
+                          "Events7DExpected":  21,
+                          "Eligibility30DExpected":  985,
+                          "Events30DExpected":  86,
+                          "Eligibility7DActual":  1034,
+                          "Events7DActual":  21,
+                          "Eligibility30DActual":  985,
+                          "Events30DActual":  86
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-CAR-2",
+                          "Eligibility7DExpected":  763,
+                          "Events7DExpected":  26,
+                          "Eligibility30DExpected":  731,
+                          "Events30DExpected":  73,
+                          "Eligibility7DActual":  763,
+                          "Events7DActual":  26,
+                          "Eligibility30DActual":  731,
+                          "Events30DActual":  73
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-EMR-1",
+                          "Eligibility7DExpected":  1416,
+                          "Events7DExpected":  49,
+                          "Eligibility30DExpected":  1361,
+                          "Events30DExpected":  148,
+                          "Eligibility7DActual":  1416,
+                          "Events7DActual":  49,
+                          "Eligibility30DActual":  1361,
+                          "Events30DActual":  148
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-EMR-2",
+                          "Eligibility7DExpected":  1430,
+                          "Events7DExpected":  44,
+                          "Eligibility30DExpected":  1374,
+                          "Events30DExpected":  149,
+                          "Eligibility7DActual":  1430,
+                          "Events7DActual":  44,
+                          "Eligibility30DActual":  1374,
+                          "Events30DActual":  149
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-MED-1",
+                          "Eligibility7DExpected":  1291,
+                          "Events7DExpected":  40,
+                          "Eligibility30DExpected":  1248,
+                          "Events30DExpected":  134,
+                          "Eligibility7DActual":  1291,
+                          "Events7DActual":  40,
+                          "Eligibility30DActual":  1248,
+                          "Events30DActual":  134
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-MED-2",
+                          "Eligibility7DExpected":  1060,
+                          "Events7DExpected":  29,
+                          "Eligibility30DExpected":  1018,
+                          "Events30DExpected":  106,
+                          "Eligibility7DActual":  1060,
+                          "Events7DActual":  29,
+                          "Eligibility30DActual":  1018,
+                          "Events30DActual":  106
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-NEU-1",
+                          "Eligibility7DExpected":  536,
+                          "Events7DExpected":  18,
+                          "Eligibility30DExpected":  516,
+                          "Events30DExpected":  55,
+                          "Eligibility7DActual":  536,
+                          "Events7DActual":  18,
+                          "Eligibility30DActual":  516,
+                          "Events30DActual":  55
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-NEU-2",
+                          "Eligibility7DExpected":  451,
+                          "Events7DExpected":  13,
+                          "Eligibility30DExpected":  426,
+                          "Events30DExpected":  35,
+                          "Eligibility7DActual":  451,
+                          "Events7DActual":  13,
+                          "Eligibility30DActual":  426,
+                          "Events30DActual":  35
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-ONC-1",
+                          "Eligibility7DExpected":  698,
+                          "Events7DExpected":  24,
+                          "Eligibility30DExpected":  675,
+                          "Events30DExpected":  77,
+                          "Eligibility7DActual":  698,
+                          "Events7DActual":  24,
+                          "Eligibility30DActual":  675,
+                          "Events30DActual":  77
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-ONC-2",
+                          "Eligibility7DExpected":  413,
+                          "Events7DExpected":  15,
+                          "Eligibility30DExpected":  396,
+                          "Events30DExpected":  44,
+                          "Eligibility7DActual":  413,
+                          "Events7DActual":  15,
+                          "Eligibility30DActual":  396,
+                          "Events30DActual":  44
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-ORT-1",
+                          "Eligibility7DExpected":  1154,
+                          "Events7DExpected":  45,
+                          "Eligibility30DExpected":  1110,
+                          "Events30DExpected":  113,
+                          "Eligibility7DActual":  1154,
+                          "Events7DActual":  45,
+                          "Eligibility30DActual":  1110,
+                          "Events30DActual":  113
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-ORT-2",
+                          "Eligibility7DExpected":  716,
+                          "Events7DExpected":  19,
+                          "Eligibility30DExpected":  681,
+                          "Events30DExpected":  61,
+                          "Eligibility7DActual":  716,
+                          "Events7DActual":  19,
+                          "Eligibility30DActual":  681,
+                          "Events30DActual":  61
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-PED-1",
+                          "Eligibility7DExpected":  931,
+                          "Events7DExpected":  27,
+                          "Eligibility30DExpected":  889,
+                          "Events30DExpected":  102,
+                          "Eligibility7DActual":  931,
+                          "Events7DActual":  27,
+                          "Eligibility30DActual":  889,
+                          "Events30DActual":  102
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-PED-2",
+                          "Eligibility7DExpected":  462,
+                          "Events7DExpected":  12,
+                          "Eligibility30DExpected":  447,
+                          "Events30DExpected":  50,
+                          "Eligibility7DActual":  462,
+                          "Events7DActual":  12,
+                          "Eligibility30DActual":  447,
+                          "Events30DActual":  50
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-SUR-1",
+                          "Eligibility7DExpected":  1349,
+                          "Events7DExpected":  40,
+                          "Eligibility30DExpected":  1294,
+                          "Events30DExpected":  139,
+                          "Eligibility7DActual":  1349,
+                          "Events7DActual":  40,
+                          "Eligibility30DActual":  1294,
+                          "Events30DActual":  139
+                      },
+                      {
+                          "DiagnosisKey":  "SIM-SUR-2",
+                          "Eligibility7DExpected":  874,
+                          "Events7DExpected":  35,
+                          "Eligibility30DExpected":  850,
+                          "Events30DExpected":  87,
+                          "Eligibility7DActual":  874,
+                          "Events7DActual":  35,
+                          "Eligibility30DActual":  850,
+                          "Events30DActual":  87
+                      }
+                  ]
+}

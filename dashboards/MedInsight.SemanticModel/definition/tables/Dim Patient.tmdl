@@ -1,0 +1,32 @@
+table 'Dim Patient'
+	lineageTag: aa925938-692f-520f-a34f-2d8147c38818
+
+	column patient_id
+		dataType: string
+		isKey
+		lineageTag: 5f56639e-9434-5692-9a3d-d3835a6d7b88
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column sex
+		dataType: string
+		lineageTag: babdc3c7-2815-5eaa-b5cd-f1a42cdd4c19
+		summarizeBy: none
+		sourceColumn: sex
+
+	column city
+		dataType: string
+		lineageTag: 3fee149b-44a7-54af-8830-4fa3e70629d5
+		summarizeBy: none
+		sourceColumn: city
+
+	column payer_type
+		dataType: string
+		lineageTag: 95f1f352-23f6-5697-a850-b8325f7ba97c
+		summarizeBy: none
+		sourceColumn: payer_type
+
+	partition 'Dim Patient' = m
+		mode: import
+		source = fxMedInsightView("dim_patient", {{"patient_id", type text}, {"sex", type text}, {"city", type text}, {"payer_type", type text}})
+

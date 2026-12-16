@@ -1,0 +1,35 @@
+table 'Dim Doctor'
+	lineageTag: 59a84f6d-1738-56ec-b595-fbeb97de69e0
+
+	column doctor_id
+		dataType: string
+		isKey
+		lineageTag: 8d87a178-c7a6-530a-b04b-664b7127ace3
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column doctor_label
+		dataType: string
+		lineageTag: 19e793de-4254-5939-ae67-2514021cb910
+		summarizeBy: none
+		sourceColumn: doctor_label
+
+	column roster_department
+		dataType: string
+		lineageTag: ffa9da08-dcad-54df-9c56-6187be1bd27f
+		summarizeBy: none
+		sourceColumn: roster_department
+
+	column years_experience
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b8e7b14-cf03-52d0-8876-9f1e57d7ae84
+		summarizeBy: none
+		sourceColumn: years_experience
+
+	partition 'Dim Doctor' = m
+		mode: import
+		source =
+				fxMedInsightView("dim_doctor", {{"doctor_id", type text}, {"doctor_label", type text},
+				    {"roster_department", type text}, {"years_experience", Int64.Type}})
+

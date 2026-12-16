@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.130.json",
+  "name": "MedInsight",
+  "dataColors": [
+    "#08776D",
+    "#326DB4",
+    "#46A497",
+    "#905DA2",
+    "#BD7829",
+    "#4E778A",
+    "#2478A3",
+    "#6976B3"
+  ],
+  "background": "#EEF4F7",
+  "foreground": "#102C40",
+  "tableAccent": "#08776D",
+  "good": "#08776D",
+  "neutral": "#996925",
+  "bad": "#B74B50",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#08776D"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#102C40"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#102C40"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#335567"
+    }
+  }
+}

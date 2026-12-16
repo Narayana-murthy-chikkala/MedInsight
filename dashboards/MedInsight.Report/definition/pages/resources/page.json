@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "resources",
+  "displayName": "Hospital Resource Utilization",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 810,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF4F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "742c099231c1527fb920",
+      "target": "b01252177d095aada8dd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "7f2c8b2b73595fc680ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "952293113efc54819de1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "40a1c22a4f9f5ae9b446",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "2080a442710559e3b266",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "f19a16644cc75927b1c1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "84dcbd7568005ee0ac0e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "742c099231c1527fb920",
+      "target": "7ca03044b28c5038b1ed",
+      "type": "DataFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "b01252177d095aada8dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "742c099231c1527fb920",
+      "type": "NoFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "40a1c22a4f9f5ae9b446",
+      "type": "NoFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "2080a442710559e3b266",
+      "type": "NoFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "f19a16644cc75927b1c1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "952293113efc54819de1",
+      "target": "7ca03044b28c5038b1ed",
+      "type": "NoFilter"
+    }
+  ]
+}

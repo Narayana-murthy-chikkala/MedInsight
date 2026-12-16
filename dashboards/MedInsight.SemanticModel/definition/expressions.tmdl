@@ -1,0 +1,22 @@
+expression PgServer = "localhost:5432" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: c90e0322-5fba-59fc-b4b6-bcde4aa8202a
+
+	annotation PBI_ResultType = Text
+
+expression PgDatabase = "medinsight" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 50570d6d-816c-5448-b401-ac1c90727682
+
+	annotation PBI_ResultType = Text
+
+expression fxMedInsightView =
+		(viewName as text, columnTypes as list) as table =>
+		    let
+		        Source = PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties = false]),
+		        View = Source{[Schema = "medinsight_powerbi", Item = viewName]}[Data],
+		        Typed = Table.TransformColumnTypes(View, columnTypes, "en-US")
+		    in
+		        Typed
+	lineageTag: 6712f921-32ac-5bcc-9bb7-31a666048071
+
+	annotation PBI_ResultType = Function
+

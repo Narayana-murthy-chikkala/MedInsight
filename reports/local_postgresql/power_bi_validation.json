@@ -1,0 +1,254 @@
+{
+  "status": "passed",
+  "dax_engine_executed": false,
+  "checks": {
+    "Admissions": {
+      "model": 15000,
+      "reference": 15000,
+      "matched": true
+    },
+    "Distinct admitted patients": {
+      "model": 7568,
+      "reference": 7568,
+      "matched": true
+    },
+    "Unplanned admissions": {
+      "model": 10541,
+      "reference": 10541,
+      "matched": true
+    },
+    "Scheduled appointments": {
+      "model": 49500,
+      "reference": 49500,
+      "matched": true
+    },
+    "Completed appointments": {
+      "model": 40657,
+      "reference": 40657,
+      "matched": true
+    },
+    "Cancelled appointments": {
+      "model": 5414,
+      "reference": 5414,
+      "matched": true
+    },
+    "No-show appointments": {
+      "model": 3429,
+      "reference": 3429,
+      "matched": true
+    },
+    "Median admission wait": {
+      "model": 67.0,
+      "reference": 67.0,
+      "matched": true
+    },
+    "Median clinic wait": {
+      "model": 13.0,
+      "reference": 13.0,
+      "matched": true
+    },
+    "Occupied seconds": {
+      "model": 10387675620,
+      "reference": 10387675620,
+      "matched": true
+    },
+    "Capacity seconds": {
+      "model": 15789600000,
+      "reference": 15789600000,
+      "matched": true
+    },
+    "Bed occupancy": {
+      "model": 0.6578808595531236,
+      "reference": 0.6578808595531236,
+      "matched": true
+    },
+    "Index discharges": {
+      "model": 14775,
+      "reference": 14775,
+      "matched": true
+    },
+    "Median stay days": {
+      "model": 6.61875,
+      "reference": 6.61875,
+      "matched": true
+    },
+    "Survey responses": {
+      "model": 7735,
+      "reference": 7735,
+      "matched": true
+    },
+    "Mean rating": {
+      "model": 3.534841628959276,
+      "reference": 3.534841628959276,
+      "matched": true
+    },
+    "Favorable responses": {
+      "model": 4147,
+      "reference": 4147,
+      "matched": true
+    },
+    "Gross billed cents": {
+      "model": 22371251768,
+      "reference": 22371251768,
+      "matched": true
+    },
+    "Treatment billed cents": {
+      "model": 8583956899,
+      "reference": 8583956899,
+      "matched": true
+    },
+    "Assigned coverage cents": {
+      "model": 16535399518,
+      "reference": 16535399518,
+      "matched": true
+    },
+    "Patient paid cents": {
+      "model": 4389708983,
+      "reference": 4389708983,
+      "matched": true
+    },
+    "Outstanding cents": {
+      "model": 1446143267,
+      "reference": 1446143267,
+      "matched": true
+    },
+    "Eligible 7D": {
+      "model": 14578,
+      "reference": 14578,
+      "matched": true
+    },
+    "Readmitted 7D": {
+      "model": 457,
+      "reference": 457,
+      "matched": true
+    },
+    "Readmission rate 7D": {
+      "model": 0.03134860749073947,
+      "reference": 0.03134860749073947,
+      "matched": true
+    },
+    "Eligible 30D": {
+      "model": 14001,
+      "reference": 14001,
+      "matched": true
+    },
+    "Readmitted 30D": {
+      "model": 1459,
+      "reference": 1459,
+      "matched": true
+    },
+    "Readmission rate 30D": {
+      "model": 0.10420684236840226,
+      "reference": 0.10420684236840226,
+      "matched": true
+    },
+    "ICU occupancy": {
+      "model": 0.7917328494705376,
+      "reference": 0.7917328494705376,
+      "matched": true
+    },
+    "Recognized events": {
+      "model": 14775,
+      "reference": 14775,
+      "matched": true
+    },
+    "Recognition cents": {
+      "model": 19882652318,
+      "reference": 19882652318,
+      "matched": true
+    },
+    "Adjustment cents": {
+      "model": 2577641169,
+      "reference": 2577641169,
+      "matched": true
+    },
+    "SQL total admissions": {
+      "model": 15000,
+      "reference": 15000,
+      "matched": true
+    },
+    "SQL occupied seconds": {
+      "model": 10387675620,
+      "reference": 10387675620,
+      "matched": true
+    },
+    "SQL 7D eligible": {
+      "model": 14578,
+      "reference": 14578,
+      "matched": true
+    },
+    "SQL 7D returns": {
+      "model": 457,
+      "reference": 457,
+      "matched": true
+    },
+    "SQL 30D eligible": {
+      "model": 14001,
+      "reference": 14001,
+      "matched": true
+    },
+    "SQL 30D returns": {
+      "model": 1459,
+      "reference": 1459,
+      "matched": true
+    },
+    "SQL modeled recognition cents": {
+      "model": 19882652318,
+      "reference": 19882652318,
+      "matched": true
+    },
+    "SQL model ICU occupancy": {
+      "model": 0.7917328494705376,
+      "reference": 0.7917000000000001,
+      "matched": true
+    },
+    "SQL diagnosis-specific eligibility and returns": {
+      "matched": true,
+      "compared_rows": 16
+    },
+    "SQL mom_growth monthly contexts": {
+      "matched": true,
+      "compared_rows": 24
+    },
+    "SQL yoy_growth monthly contexts": {
+      "matched": true,
+      "compared_rows": 24
+    },
+    "SQL rolling_3m_average monthly contexts": {
+      "matched": true,
+      "compared_rows": 24
+    },
+    "SQL monthly bed occupancy": {
+      "matched": true,
+      "compared_rows": 24
+    },
+    "SQL monthly recognition": {
+      "matched": true,
+      "compared_rows": 24
+    },
+    "SQL department admission and occupancy ranks": {
+      "matched": true,
+      "compared_rows": 8
+    }
+  },
+  "database": "medinsight",
+  "view_rows": {
+    "Dim Date": 731,
+    "Dim Department": 8,
+    "Dim Patient": 10000,
+    "Dim Doctor": 100,
+    "Dim Diagnosis": 17,
+    "Dim Bed Service": 3,
+    "Fact Admissions": 15000,
+    "Fact Appointments": 49500,
+    "Fact Bed Days": 8772,
+    "Fact Readmissions": 14775,
+    "Fact Feedback": 7735,
+    "Fact Billing": 14714,
+    "Fact Revenue": 14775,
+    "Model Status": 1
+  },
+  "relationships_verified": 32,
+  "dax_measures_statically_checked": 72,
+  "power_query_imports_statically_checked": 14
+}

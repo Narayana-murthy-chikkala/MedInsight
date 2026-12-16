@@ -1,0 +1,33 @@
+dimension,dimension_key,fact,fact_key,cardinality,filter,active
+Dim Date,calendar_date,Fact Admissions,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Appointments,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Bed Days,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Readmissions,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Feedback,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Billing,event_date,1:*,Single,TRUE
+Dim Date,calendar_date,Fact Revenue,event_date,1:*,Single,TRUE
+Dim Department,department_id,Fact Admissions,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Appointments,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Bed Days,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Readmissions,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Feedback,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Billing,department_id,1:*,Single,TRUE
+Dim Department,department_id,Fact Revenue,department_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Admissions,patient_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Appointments,patient_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Readmissions,patient_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Feedback,patient_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Billing,patient_id,1:*,Single,TRUE
+Dim Patient,patient_id,Fact Revenue,patient_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Admissions,doctor_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Appointments,doctor_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Readmissions,doctor_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Feedback,doctor_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Billing,doctor_id,1:*,Single,TRUE
+Dim Doctor,doctor_id,Fact Revenue,doctor_id,1:*,Single,TRUE
+Dim Diagnosis,diagnosis_code,Fact Admissions,diagnosis_code,1:*,Single,TRUE
+Dim Diagnosis,diagnosis_code,Fact Readmissions,diagnosis_code,1:*,Single,TRUE
+Dim Diagnosis,diagnosis_code,Fact Feedback,diagnosis_code,1:*,Single,TRUE
+Dim Diagnosis,diagnosis_code,Fact Billing,diagnosis_code,1:*,Single,TRUE
+Dim Diagnosis,diagnosis_code,Fact Revenue,diagnosis_code,1:*,Single,TRUE
+Dim Bed Service,service_level,Fact Bed Days,service_level,1:*,Single,TRUE

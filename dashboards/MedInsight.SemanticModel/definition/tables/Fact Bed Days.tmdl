@@ -1,0 +1,134 @@
+table 'Fact Bed Days'
+	lineageTag: 14f3d484-ac48-50a4-b378-36e97cb2e462
+
+	measure 'Occupied Bed Seconds' =
+			IF(NOT (ISFILTERED('Dim Patient') || ISFILTERED('Dim Doctor') || ISFILTERED('Dim Diagnosis')),
+			    SUM('Fact Bed Days'[occupied_seconds])
+			)
+		formatString: #,0
+		displayFolder: Capacity and utilization
+		lineageTag: a608e7c6-aa36-5a7e-bfca-b228511a4e06
+
+	measure 'Staffed Bed Seconds' =
+			IF(NOT (ISFILTERED('Dim Patient') || ISFILTERED('Dim Doctor') || ISFILTERED('Dim Diagnosis')),
+			    SUM('Fact Bed Days'[capacity_seconds])
+			)
+		formatString: #,0
+		displayFolder: Capacity and utilization
+		lineageTag: a75d7689-7a46-52b4-bc15-de5e8433581b
+
+	measure 'Occupied Bed Hours' = DIVIDE([Occupied Bed Seconds], 3600)
+		formatString: #,0.00
+		displayFolder: Capacity and utilization
+		lineageTag: e36a152d-cb41-5b20-90c0-0a233a64264d
+
+	measure 'Staffed Bed Hours' = DIVIDE([Staffed Bed Seconds], 3600)
+		formatString: #,0.00
+		displayFolder: Capacity and utilization
+		lineageTag: fc1acc9a-343c-5bf2-baa7-8231d9d57431
+
+	measure 'Available Bed Hours' = IF(NOT ISBLANK([Staffed Bed Seconds]), DIVIDE([Staffed Bed Seconds] - [Occupied Bed Seconds], 3600))
+		formatString: #,0.00
+		displayFolder: Capacity and utilization
+		lineageTag: ef3659af-c59f-5a9e-b728-0c09e8a821aa
+
+	measure 'Staffed Bed Days' = DIVIDE([Staffed Bed Seconds], 86400)
+		formatString: #,0.00
+		displayFolder: Capacity and utilization
+		lineageTag: 5896287f-1af0-57ff-b58f-aa9b20506c6e
+
+	measure 'Bed Occupancy Rate' = DIVIDE([Occupied Bed Seconds], [Staffed Bed Seconds])
+		formatString: 0.00%
+		displayFolder: Capacity and utilization
+		lineageTag: 07b13f34-7c1c-5973-a1e4-30695dfa02c2
+
+	measure 'ICU Occupancy Rate' =
+			IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()),
+			    CALCULATE([Bed Occupancy Rate], KEEPFILTERS('Dim Bed Service'[service_level] = "ICU"))
+			)
+		formatString: 0.00%
+		displayFolder: Capacity and utilization
+		lineageTag: 47edcacf-111b-542b-86a2-4b36ef6e156f
+
+	measure 'ICU Staffed Bed Hours' =
+			IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()),
+			    CALCULATE([Staffed Bed Hours], KEEPFILTERS('Dim Bed Service'[service_level] = "ICU"))
+			)
+		formatString: #,0.00
+		displayFolder: Capacity and utilization
+		lineageTag: 09b7a8ca-5b6b-5eb1-8654-db5ed1ce00d8
+
+	measure 'Rolling 7D Bed Occupancy' =
+			VAR AnchorDate = SELECTEDVALUE('Dim Date'[calendar_date])
+			RETURN
+			    IF(NOT ISBLANK(AnchorDate),
+			        VAR Period = FILTER(ALL('Dim Date'), 'Dim Date'[calendar_date] >= AnchorDate - 6 && 'Dim Date'[calendar_date] <= AnchorDate && 'Dim Date'[is_observed])
+			        RETURN IF(COUNTROWS(Period) = 7, CALCULATE([Bed Occupancy Rate], Period))
+			    )
+		formatString: 0.00%
+		displayFolder: Time intelligence
+		lineageTag: 6914cb77-6e35-5c84-a07d-c2f4043a4423
+
+	measure 'Department Occupancy Rank' =
+			IF(HASONEVALUE('Dim Department'[department_id]) && NOT ISBLANK([Bed Occupancy Rate]),
+			    RANKX(
+			        FILTER(ALLSELECTED('Dim Department'), NOT ISBLANK(CALCULATE([Staffed Bed Seconds]))),
+			        ROUND([Bed Occupancy Rate], 12), , DESC, DENSE
+			    )
+			)
+		formatString: #,0
+		displayFolder: Department and doctor performance
+		lineageTag: 39416399-36e3-5fc3-bcb6-6e004c93f3f7
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 3d86624b-94ed-5d0c-bb98-2dfc112fa5d8
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: c4eb4a24-65ee-550b-bed6-37f9b9993bb0
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column service_level
+		dataType: string
+		lineageTag: 7621045a-e6f5-5cb7-bb11-f3dc9a6db1f2
+		summarizeBy: none
+		sourceColumn: service_level
+
+	column staffed_beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 07b44b03-ad87-5979-9dbf-0750a21837ab
+		summarizeBy: none
+		sourceColumn: staffed_beds
+
+	column occupied_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 5df49319-9ffb-54b3-b645-75e366da073e
+		summarizeBy: none
+		sourceColumn: occupied_seconds
+
+	column capacity_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 64cec9c8-3577-5d26-874a-0a64f5d895c9
+		summarizeBy: none
+		sourceColumn: capacity_seconds
+
+	partition 'Fact Bed Days' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_bed_days", {
+				    {"event_date", type date}, {"department_id", type text}, {"service_level", type text}, {"staffed_beds", Int64.Type},
+				    {"occupied_seconds", Int64.Type}, {"capacity_seconds", Int64.Type}
+				})
+

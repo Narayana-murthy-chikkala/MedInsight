@@ -1,0 +1,73 @@
+table 'Model Status'
+	lineageTag: 790652d3-6c0f-58f1-a3c5-d013cb0feed4
+
+	measure 'Dated Cash Collections USD' = BLANK()
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Coverage and availability
+		lineageTag: 4c16a2a1-2a86-539c-9608-a8b24f24c034
+
+	measure 'ICU Coverage Status' = IF(SELECTEDVALUE('Model Status'[icu_supported], FALSE()), "Modeled", "Unavailable")
+		displayFolder: Coverage and availability
+		lineageTag: f3f6bd17-9a87-5ac4-abb6-b077b4ec307b
+
+	measure 'Diagnosis Coverage Status' = IF(SELECTEDVALUE('Model Status'[diagnosis_supported], FALSE()), "Modeled", "Unavailable")
+		displayFolder: Coverage and availability
+		lineageTag: e70688ed-0a04-5095-ba30-9669a5d1d3aa
+
+	measure 'Recognition Coverage Status' = IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), "Modeled", "Unavailable")
+		displayFolder: Coverage and availability
+		lineageTag: 63e8489f-f747-51ec-ab92-3ba8205c5102
+
+	measure 'Dated Cash Coverage Status' = "Unavailable: payment timestamps absent"
+		displayFolder: Coverage and availability
+		lineageTag: 9bc286d5-bd0c-58de-9c78-ce23b4ea3ca8
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: cf59658f-063f-5521-8d5e-52b2c0b31295
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observation_cutoff
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e738575c-c07c-5161-b047-e58306a71f0a
+		summarizeBy: none
+		sourceColumn: observation_cutoff
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column icu_supported
+		dataType: boolean
+		lineageTag: 62b9e21e-b0fb-56dc-a752-8b85739dfd92
+		summarizeBy: none
+		sourceColumn: icu_supported
+
+	column diagnosis_supported
+		dataType: boolean
+		lineageTag: f256977a-c7d0-5556-b32a-0303e160af98
+		summarizeBy: none
+		sourceColumn: diagnosis_supported
+
+	column revenue_supported
+		dataType: boolean
+		lineageTag: c14147f4-927b-57c0-a1f4-6d3e476ed457
+		summarizeBy: none
+		sourceColumn: revenue_supported
+
+	column payment_timing_supported
+		dataType: boolean
+		lineageTag: fe00e610-192a-59f7-9f7b-6deb1593b6f2
+		summarizeBy: none
+		sourceColumn: payment_timing_supported
+
+	partition 'Model Status' = m
+		mode: import
+		source =
+				fxMedInsightView("model_status", {{"start_date", type date}, {"observation_cutoff", type date},
+				    {"icu_supported", type logical}, {"diagnosis_supported", type logical}, {"revenue_supported", type logical},
+				    {"payment_timing_supported", type logical}})
+

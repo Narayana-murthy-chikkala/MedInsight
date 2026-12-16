@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "start_date": "2024-01-01",
+  "end_date": "2025-12-31",
+  "patients": 10000,
+  "doctors": 100,
+  "admissions": 15000,
+  "appointments": 50000,
+  "beds": 250,
+  "feedback": 8000,
+  "annual_growth_rate": 0.07,
+  "seasonal_strength": 0.22,
+  "readmission_selection_probability": 0.10,
+  "bed_turnover_minutes": 45,
+  "missing_rate": 0.03,
+  "duplicate_appointment_rate": 0.01,
+  "formatting_rate": 0.02
+}

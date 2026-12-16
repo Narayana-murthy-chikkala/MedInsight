@@ -1,0 +1,9 @@
+department_id,department_name,admissions,mean_wait_minutes,median_wait_minutes,p90_wait_minutes,p95_wait_minutes
+D000001,Emergency Medicine,2926,93.30,80.00,161.00,203.00
+D000002,General Medicine,2429,86.28,72.00,157.00,197.00
+D000006,Neurology,1019,81.66,69.00,148.00,178.10
+D000003,Cardiology,1850,79.97,66.00,146.00,187.00
+D000004,Orthopedics,1922,76.31,62.00,141.00,175.95
+D000007,General Surgery,2281,71.10,58.00,135.00,173.00
+D000008,Oncology,1146,72.18,58.00,133.00,164.75
+D000005,Pediatrics,1427,69.24,57.00,127.00,163.00

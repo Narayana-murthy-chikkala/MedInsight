@@ -1,0 +1,101 @@
+department_name,doctor_id,doctor_name,attending_admissions,consultations,recorded_encounters,workload_rank
+Cardiology,DR000039,Jessica Martinez,141,456,597,1
+Cardiology,DR000043,Deborah Curry,117,477,594,2
+Cardiology,DR000045,Kimberly Turner,160,429,589,3
+Cardiology,DR000041,Christopher Roy,144,436,580,4
+Cardiology,DR000040,Jason Foster,152,422,574,5
+Cardiology,DR000036,Katherine Weaver MD,167,406,573,6
+Cardiology,DR000037,Bailey Hughes,151,419,570,7
+Cardiology,DR000038,Anthony Proctor,142,422,564,8
+Cardiology,DR000044,Allison Sharp,130,424,554,9
+Cardiology,DR000048,Adam Espinoza,137,413,550,10
+Cardiology,DR000046,Paul Chaney,129,404,533,11
+Cardiology,DR000047,Sarah Smith,147,385,532,12
+Cardiology,DR000042,Elizabeth Rowland,133,383,516,13
+Emergency Medicine,DR000002,Jeffrey Jones,220,391,611,1
+Emergency Medicine,DR000009,Marilyn Henry,202,404,606,2
+Emergency Medicine,DR000005,James Hood,189,398,587,3
+Emergency Medicine,DR000015,Kenneth Clark,202,385,587,3
+Emergency Medicine,DR000014,Christopher Garcia,206,379,585,5
+Emergency Medicine,DR000011,Richard Moore,201,383,584,6
+Emergency Medicine,DR000008,Philip Huff,189,393,582,7
+Emergency Medicine,DR000012,Jacqueline Roberts,196,382,578,8
+Emergency Medicine,DR000010,Tracy Rodriguez,192,380,572,9
+Emergency Medicine,DR000003,Alyssa Guerra,179,375,554,10
+Emergency Medicine,DR000006,Daniel Brown,194,355,549,11
+Emergency Medicine,DR000013,Jennifer Tran,196,351,547,12
+Emergency Medicine,DR000001,Kathryn Morgan,186,343,529,13
+Emergency Medicine,DR000004,Bridget White,193,321,514,14
+Emergency Medicine,DR000007,Tony Thomas,181,322,503,15
+General Medicine,DR000028,Brian Stokes,122,461,583,1
+General Medicine,DR000023,Angela Bradshaw,132,442,574,2
+General Medicine,DR000035,Bethany Haynes,130,444,574,2
+General Medicine,DR000032,Erika Brown,113,451,564,4
+General Medicine,DR000033,Lisa Salazar,140,419,559,5
+General Medicine,DR000018,Krista Davis,123,430,553,6
+General Medicine,DR000020,Ronald Brown,120,432,552,7
+General Medicine,DR000026,Cody Conley,110,437,547,8
+General Medicine,DR000027,Thomas Bennett,138,407,545,9
+General Medicine,DR000022,Olivia Dorsey,117,427,544,10
+General Medicine,DR000029,Donald Wallace,111,423,534,11
+General Medicine,DR000021,Sheena Hayes,122,405,527,12
+General Medicine,DR000025,Teresa Carter,105,422,527,12
+General Medicine,DR000017,Jason Woodward,123,403,526,14
+General Medicine,DR000016,Cassidy Johnson,123,397,520,15
+General Medicine,DR000031,Justin Figueroa,131,389,520,15
+General Medicine,DR000024,Richard Beasley,106,413,519,17
+General Medicine,DR000019,Deborah Gregory,117,394,511,18
+General Medicine,DR000034,Mrs. Melissa Robinson,136,369,505,19
+General Medicine,DR000030,Sydney Smith,110,342,452,20
+General Surgery,DR000090,Evan Nelson,197,499,696,1
+General Surgery,DR000081,Denise Flores,171,477,648,2
+General Surgery,DR000085,Randall Johnson,181,451,632,3
+General Surgery,DR000087,Debra Baxter,168,459,627,4
+General Surgery,DR000089,Michael Dalton,175,446,621,5
+General Surgery,DR000082,Katie Hardin,176,434,610,6
+General Surgery,DR000086,Brooke Harmon,185,407,592,7
+General Surgery,DR000091,Brenda Perkins,172,416,588,8
+General Surgery,DR000083,Brian Bullock,166,414,580,9
+General Surgery,DR000092,David Skinner,187,392,579,10
+General Surgery,DR000080,James Raymond,151,420,571,11
+General Surgery,DR000084,Stefanie Simmons,172,391,563,12
+General Surgery,DR000088,Corey Thornton,180,378,558,13
+Neurology,DR000075,Janet Larson,141,378,519,1
+Neurology,DR000074,Mr. Jacob Moore,128,384,512,2
+Neurology,DR000073,Jon Gonzalez,130,366,496,3
+Neurology,DR000076,Margaret Knight,137,359,496,3
+Neurology,DR000072,Tiffany Wilson,136,353,489,5
+Neurology,DR000078,Casey Foster,115,349,464,6
+Neurology,DR000079,Daryl Olson,115,341,456,7
+Neurology,DR000077,Gloria Odom,117,337,454,8
+Oncology,DR000093,Jessica Lowery,156,390,546,1
+Oncology,DR000096,Brittany Davis,140,394,534,2
+Oncology,DR000095,Jacqueline Figueroa,152,372,524,3
+Oncology,DR000099,Leslie Fitzgerald,158,348,506,4
+Oncology,DR000100,Elizabeth Daniels,147,335,482,5
+Oncology,DR000094,Charles Owens,124,347,471,6
+Oncology,DR000097,Michelle King,140,327,467,7
+Oncology,DR000098,Erica Huynh,129,310,439,8
+Orthopedics,DR000054,Steven Bailey,185,446,631,1
+Orthopedics,DR000058,William Wilson,181,428,609,2
+Orthopedics,DR000055,Daniel Smith,181,426,607,3
+Orthopedics,DR000051,Paula Blackburn,164,436,600,4
+Orthopedics,DR000050,Carol Ingram,171,422,593,5
+Orthopedics,DR000059,Courtney Morgan,172,413,585,6
+Orthopedics,DR000049,Tyler Richard,170,405,575,7
+Orthopedics,DR000053,Kenneth Johnson,206,368,574,8
+Orthopedics,DR000057,Susan Trujillo,172,386,558,9
+Orthopedics,DR000056,Hunter Williams,168,369,537,10
+Orthopedics,DR000052,Cynthia Johnson,152,383,535,11
+Pediatrics,DR000063,Cory Parsons,108,521,629,1
+Pediatrics,DR000060,Mitchell Merritt,127,491,618,2
+Pediatrics,DR000070,Richard Potter,130,468,598,3
+Pediatrics,DR000065,Christopher Simmons,126,467,593,4
+Pediatrics,DR000069,Ann Hobbs,103,490,593,4
+Pediatrics,DR000066,Joshua Reed,115,471,586,6
+Pediatrics,DR000064,Christopher Horn,115,468,583,7
+Pediatrics,DR000061,Jared Gordon,129,449,578,8
+Pediatrics,DR000071,Terry Carr,109,469,578,8
+Pediatrics,DR000067,Kimberly Brewer,127,438,565,10
+Pediatrics,DR000068,Ronald Kramer,129,417,546,11
+Pediatrics,DR000062,Kristina Neal,109,407,516,12

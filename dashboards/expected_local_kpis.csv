@@ -1,0 +1,48 @@
+check_number,check,context,expected_value,expected_rows,absolute_tolerance
+1,Admissions,Overall,15000,1,0
+2,Distinct admitted patients,Overall,7568,1,0
+3,Unplanned admissions,Overall,10541,1,0
+4,Scheduled appointments,Overall,49500,1,0
+5,Completed appointments,Overall,40657,1,0
+6,Cancelled appointments,Overall,5414,1,0
+7,No-show appointments,Overall,3429,1,0
+8,Median admission wait,Overall,67.0,1,0
+9,Median clinic wait,Overall,13.0,1,0
+10,Occupied seconds,Overall,10387675620,1,0
+11,Capacity seconds,Overall,15789600000,1,0
+12,Bed occupancy,Overall,0.6578808595531236,1,1E-10
+13,Index discharges,Overall,14775,1,0
+14,Median stay days,Overall,6.61875,1,1E-10
+15,Survey responses,Overall,7735,1,0
+16,Mean rating,Overall,3.534841628959276,1,1E-10
+17,Favorable responses,Overall,4147,1,0
+18,Gross billed cents,Overall,22371251768,1,0
+19,Treatment billed cents,Overall,8583956899,1,0
+20,Assigned coverage cents,Overall,16535399518,1,0
+21,Patient paid cents,Overall,4389708983,1,0
+22,Outstanding cents,Overall,1446143267,1,0
+23,Eligible 7D,Overall,14578,1,0
+24,Readmitted 7D,Overall,457,1,0
+25,Readmission rate 7D,Overall,0.03134860749073947,1,1E-10
+26,Eligible 30D,Overall,14001,1,0
+27,Readmitted 30D,Overall,1459,1,0
+28,Readmission rate 30D,Overall,0.10420684236840226,1,1E-10
+29,ICU occupancy,Overall,0.7917328494705376,1,1E-10
+30,Recognized events,Overall,14775,1,0
+31,Recognition cents,Overall,19882652318,1,0
+32,Adjustment cents,Overall,2577641169,1,0
+33,SQL total admissions,Overall,15000,1,0
+34,SQL occupied seconds,Overall,10387675620,1,0
+35,SQL 7D eligible,Overall,14578,1,0
+36,SQL 7D returns,Overall,457,1,0
+37,SQL 30D eligible,Overall,14001,1,0
+38,SQL 30D returns,Overall,1459,1,0
+39,SQL modeled recognition cents,Overall,19882652318,1,0
+40,SQL model ICU occupancy,Overall,0.7917000000000001,1,0.00005001
+41,SQL diagnosis-specific eligibility and returns,Diagnosis,See detailed result set,16,0; 0; 0; 0
+42,SQL mom_growth monthly contexts,Monthly,See detailed result set,24,1E-10
+43,SQL yoy_growth monthly contexts,Monthly,See detailed result set,24,1E-10
+44,SQL rolling_3m_average monthly contexts,Monthly,See detailed result set,24,1E-8
+45,SQL monthly bed occupancy,Monthly,See detailed result set,24,1E-10
+46,SQL monthly recognition,Monthly,See detailed result set,24,0.000001
+47,SQL department admission and occupancy ranks,Department,See detailed result set,8,0; 0

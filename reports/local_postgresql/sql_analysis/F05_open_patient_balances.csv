@@ -1,0 +1,10 @@
+payer_type,payment_status,bills,bills_with_patient_balance,patient_responsibility_usd,recorded_patient_paid_usd,patient_outstanding_usd,bills_with_balance_pct
+Self-pay,Outstanding,373,373,5603254.69,0.00,5603254.69,100.00
+Self-pay,Partial,512,512,7803209.06,3948731.30,3854477.76,100.00
+Commercial,Outstanding,691,691,1968785.57,0.00,1968785.57,100.00
+Commercial,Partial,1232,1232,3742259.26,1904159.14,1838100.12,100.00
+Public,Outstanding,382,382,684731.02,0.00,684731.02,100.00
+Public,Partial,552,552,998008.99,485925.48,512083.51,100.00
+Commercial,Paid,6785,0,19255160.11,19255160.11,0.00,0.00
+Public,Paid,3431,0,6194727.56,6194727.56,0.00,0.00
+Self-pay,Paid,756,0,12108386.24,12108386.24,0.00,0.00

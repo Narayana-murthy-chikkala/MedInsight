@@ -1,0 +1,9 @@
+department_name,scheduled_visits,cancellations,no_shows,cancellation_pct,no_show_pct
+Neurology,3488,359,262,10.29,7.51
+Cardiology,6739,768,495,11.40,7.35
+Emergency Medicine,6762,722,478,10.68,7.07
+General Medicine,10157,1135,715,11.17,7.04
+General Surgery,6803,758,461,11.14,6.78
+Pediatrics,6767,757,454,11.19,6.71
+Oncology,3376,327,226,9.69,6.69
+Orthopedics,5408,588,338,10.87,6.25

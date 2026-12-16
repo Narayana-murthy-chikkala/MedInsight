@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MedInsight"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0a46762f-2c85-4083-ad7b-0a7b09573c0e"
+  }
+}

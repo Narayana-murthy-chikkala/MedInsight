@@ -1,0 +1,25 @@
+department_name,acuity,eligible_discharges,unplanned_readmissions,readmission_30d_pct
+Cardiology,High,317,36,11.36
+Cardiology,Low,489,44,9.00
+Cardiology,Moderate,910,79,8.68
+Emergency Medicine,High,667,78,11.69
+Emergency Medicine,Low,597,58,9.72
+Emergency Medicine,Moderate,1471,161,10.94
+General Medicine,High,471,42,8.92
+General Medicine,Low,522,62,11.88
+General Medicine,Moderate,1273,136,10.68
+General Surgery,High,306,27,8.82
+General Surgery,Low,663,69,10.41
+General Surgery,Moderate,1175,130,11.06
+Neurology,High,189,14,7.41
+Neurology,Low,250,22,8.80
+Neurology,Moderate,503,54,10.74
+Oncology,High,143,15,10.49
+Oncology,Low,329,40,12.16
+Oncology,Moderate,599,66,11.02
+Orthopedics,High,297,31,10.44
+Orthopedics,Low,543,46,8.47
+Orthopedics,Moderate,951,97,10.20
+Pediatrics,High,170,13,7.65
+Pediatrics,Low,408,46,11.27
+Pediatrics,Moderate,758,93,12.27

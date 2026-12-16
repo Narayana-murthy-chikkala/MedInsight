@@ -1,0 +1,41 @@
+// Run in DAX Query View after committing the measure definitions.
+EVALUATE
+    ROW(
+        "Admissions", [Admissions], "Distinct admitted patients", [Distinct Admitted Patients],
+        "Scheduled appointments", [Scheduled Appointments], "Completed appointments", [Completed Appointments],
+        "Median admission wait", [Median Admission Wait Minutes], "Median clinic wait", [Median Clinic Wait Minutes],
+        "Bed occupancy", [Bed Occupancy Rate], "ICU occupancy", [ICU Occupancy Rate],
+        "Median stay days", [Median Length of Stay Days],
+        "Eligible 7D", [Eligible 7D Discharges], "Readmitted 7D", [Unplanned 7D Readmissions],
+        "Eligible 30D", [Eligible 30D Discharges], "Readmitted 30D", [Unplanned 30D Readmissions],
+        "Survey responses", [Survey Responses], "Mean rating", [Mean Satisfaction Rating],
+        "Gross billed USD", [Gross Billed USD], "Outstanding patient USD", [Outstanding Patient USD],
+        "Modeled recognized revenue USD", [Modeled Recognized Revenue USD],
+        "Dated cash collections USD", [Dated Cash Collections USD], "ICU coverage", [ICU Coverage Status],
+        "Diagnosis coverage", [Diagnosis Coverage Status], "Recognition coverage", [Recognition Coverage Status]
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Dim Date'[month_start], TREATAS({TRUE()}, 'Dim Date'[is_observed]),
+        "admissions", [Admissions], "mom_growth", [Admissions MoM Growth],
+        "yoy_growth", [Admissions YoY Growth], "rolling_3m_average", [Admissions Rolling 3M Average],
+        "bed_occupancy", [Bed Occupancy Rate], "modeled_recognized_revenue_usd", [Modeled Recognized Revenue USD]
+    )
+ORDER BY 'Dim Date'[month_start]
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Dim Department'[department_name], "Admissions", [Admissions],
+        "Admission rank", [Department Admission Rank], "Occupancy", [Bed Occupancy Rate],
+        "Occupancy rank", [Department Occupancy Rank], "Clinic completion", [Appointment Completion Rate]
+    )
+ORDER BY [Admission rank], 'Dim Department'[department_name]
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Dim Diagnosis'[diagnosis_code],
+        "Eligible 7D", [Eligible 7D Discharges], "Diagnosis 7D rate", [Diagnosis 7D Readmission Rate],
+        "Eligible 30D", [Eligible 30D Discharges], "Diagnosis 30D rate", [Diagnosis 30D Readmission Rate]
+    )
+ORDER BY 'Dim Diagnosis'[diagnosis_code]

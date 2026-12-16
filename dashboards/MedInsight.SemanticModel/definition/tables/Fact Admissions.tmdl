@@ -1,0 +1,227 @@
+table 'Fact Admissions'
+	lineageTag: e4b1929b-fee8-5c34-8bfe-3567205acd17
+
+	measure Admissions = COALESCE(COUNTROWS('Fact Admissions'), 0)
+		formatString: #,0
+		displayFolder: Admissions
+		lineageTag: e51aa9ec-96ed-5ede-9628-ff55700537eb
+
+	measure 'Distinct Admitted Patients' = COALESCE(DISTINCTCOUNT('Fact Admissions'[patient_id]), 0)
+		formatString: #,0
+		displayFolder: Admissions
+		lineageTag: bc591a27-dece-5937-a0ff-661345480d6c
+
+	measure 'Unplanned Admissions' = CALCULATE([Admissions], KEEPFILTERS('Fact Admissions'[is_unplanned] = TRUE()))
+		formatString: #,0
+		displayFolder: Admissions
+		lineageTag: 31cd50ba-d848-5c0c-bd7a-d915997aa264
+
+	measure 'Unplanned Admission Rate' = DIVIDE([Unplanned Admissions], [Admissions])
+		formatString: 0.00%
+		displayFolder: Admissions
+		lineageTag: 0d3b7284-b3e1-52e0-9824-f7e7b68898da
+
+	measure 'Admissions Discharged by Cutoff' = CALCULATE([Admissions], KEEPFILTERS('Fact Admissions'[discharged_by_cutoff] = TRUE()))
+		formatString: #,0
+		displayFolder: Admissions
+		lineageTag: 0a3eeeb4-ed39-59ac-9278-c5f39a22f7f7
+
+	measure 'Full Month Admissions' =
+			VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+			RETURN
+			    IF(
+			        NOT ISBLANK(MonthStart)
+			            && SELECTEDVALUE('Dim Date'[is_complete_month], FALSE())
+			            && COUNTROWS('Dim Date') = DAY(EOMONTH(MonthStart, 0)),
+			        [Admissions]
+			    )
+		formatString: #,0
+		isHidden
+		displayFolder: Time intelligence
+		lineageTag: 87a1ca31-2491-5b73-b45c-08ff98cd5fd5
+
+	measure 'Admissions MoM Growth' =
+			VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+			VAR CurrentCount = [Full Month Admissions]
+			RETURN
+			    IF(NOT ISBLANK(CurrentCount),
+			        VAR PreviousStart = EDATE(MonthStart, -1)
+			        VAR PreviousCount = CALCULATE([Full Month Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[month_start] = PreviousStart)
+			        RETURN IF(NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+			    )
+		formatString: 0.00%
+		displayFolder: Time intelligence
+		lineageTag: 4bf17b00-a934-5648-a7e0-3645b4ed2588
+
+	measure 'Admissions YoY Growth' =
+			VAR MonthStart = SELECTEDVALUE('Dim Date'[month_start])
+			VAR CurrentCount = [Full Month Admissions]
+			RETURN
+			    IF(NOT ISBLANK(CurrentCount),
+			        VAR PreviousStart = EDATE(MonthStart, -12)
+			        VAR PreviousCount = CALCULATE([Full Month Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[month_start] = PreviousStart)
+			        RETURN IF(NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+			    )
+		formatString: 0.00%
+		displayFolder: Time intelligence
+		lineageTag: 4cc76fcf-4c57-5c49-a242-dd975ada8551
+
+	measure 'Full Year Admissions' =
+			VAR CurrentYear = SELECTEDVALUE('Dim Date'[calendar_year])
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear)
+			            && SELECTEDVALUE('Dim Date'[is_complete_year], FALSE())
+			            && COUNTROWS('Dim Date') = DATEDIFF(DATE(CurrentYear, 1, 1), DATE(CurrentYear + 1, 1, 1), DAY),
+			        [Admissions]
+			    )
+		formatString: #,0
+		isHidden
+		displayFolder: Time intelligence
+		lineageTag: 68648cc2-8c15-5df8-8ad1-1b0bef9afef3
+
+	measure 'Annual Admission Growth' =
+			VAR CurrentYear = SELECTEDVALUE('Dim Date'[calendar_year])
+			VAR CurrentCount = [Full Year Admissions]
+			VAR PreviousCount =
+			    CALCULATE([Full Year Admissions], REMOVEFILTERS('Dim Date'), 'Dim Date'[calendar_year] = CurrentYear - 1)
+			RETURN
+			    IF(NOT ISBLANK(CurrentCount) && NOT ISBLANK(PreviousCount), DIVIDE(CurrentCount - PreviousCount, PreviousCount))
+		formatString: 0.00%
+		displayFolder: Time intelligence
+		lineageTag: b15f0bec-5ecb-5f40-bfe1-3ca38d4b822a
+
+	measure 'Admissions Rolling 3M Average' =
+			VAR Anchor = SELECTEDVALUE('Dim Date'[month_start])
+			RETURN
+			    IF(NOT ISBLANK([Full Month Admissions]),
+			        VAR WindowStart = EDATE(Anchor, -2)
+			        VAR WindowEnd = EDATE(Anchor, 1)
+			        VAR Period = FILTER(ALL('Dim Date'), 'Dim Date'[calendar_date] >= WindowStart && 'Dim Date'[calendar_date] < WindowEnd)
+			        VAR ObservedDays = COUNTROWS(FILTER(Period, 'Dim Date'[is_observed]))
+			        RETURN
+			            IF(ObservedDays = DATEDIFF(WindowStart, WindowEnd, DAY),
+			                DIVIDE(CALCULATE([Admissions], Period), 3)
+			            )
+			    )
+		formatString: #,0.00
+		displayFolder: Time intelligence
+		lineageTag: dfc5da9c-4144-594c-86e1-bb066ab612ab
+
+	measure 'Mean Admission Wait Minutes' = AVERAGE('Fact Admissions'[admission_wait_minutes])
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: 85341aac-416f-5471-96f0-de0605d92500
+
+	measure 'Median Admission Wait Minutes' = MEDIAN('Fact Admissions'[admission_wait_minutes])
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: e6888b4d-ee47-53e6-a320-eb670549361e
+
+	measure 'P90 Admission Wait Minutes' = IF([Admissions] > 0, PERCENTILE.INC('Fact Admissions'[admission_wait_minutes], 0.9))
+		formatString: #,0.00
+		displayFolder: Waiting times
+		lineageTag: e7f30822-be88-52f8-9303-20c30d7ed81f
+
+	measure 'Department Admission Rank' =
+			IF(HASONEVALUE('Dim Department'[department_id]) && [Admissions] > 0,
+			    RANKX(
+			        FILTER(ALLSELECTED('Dim Department'), CALCULATE([Admissions]) > 0),
+			        [Admissions], , DESC, DENSE
+			    )
+			)
+		formatString: #,0
+		displayFolder: Department and doctor performance
+		lineageTag: 153fc37d-1f72-56d5-a3f3-6b0df84580a0
+
+	column admission_id
+		dataType: string
+		isHidden
+		lineageTag: 98bf7727-489d-5db8-b98b-47da711794e7
+		summarizeBy: none
+		sourceColumn: admission_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 22230296-a0ce-5d76-8a3c-1a9be3968040
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: a9bcfc16-6e63-521e-ae47-77ffa4be0c4f
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: 66e16a5a-dbbd-53f4-a83f-22bebafc07e6
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: cb2ed339-0224-526b-9d14-96391cdc069c
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 732eb202-4499-59a3-9fef-7ba7646154c4
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column admission_type
+		dataType: string
+		lineageTag: 1754f32e-c124-5c90-8f75-910f6408804a
+		summarizeBy: none
+		sourceColumn: admission_type
+
+	column acuity
+		dataType: string
+		lineageTag: e0886b5f-23b9-5fc2-85ea-b7554efc995f
+		summarizeBy: none
+		sourceColumn: acuity
+
+	column age_band
+		dataType: string
+		lineageTag: fef5d348-173f-556c-8664-44c0784b116a
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column is_unplanned
+		dataType: boolean
+		lineageTag: ae7a38e9-91ae-5c22-82bf-b5c46d498225
+		summarizeBy: none
+		sourceColumn: is_unplanned
+
+	column admission_wait_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 76d180a7-0066-595a-ada4-03c25a7442b9
+		summarizeBy: none
+		sourceColumn: admission_wait_minutes
+
+	column discharged_by_cutoff
+		dataType: boolean
+		lineageTag: ddd8aec9-2108-523d-9da5-11b6a633c843
+		summarizeBy: none
+		sourceColumn: discharged_by_cutoff
+
+	partition 'Fact Admissions' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_admissions", {
+				    {"admission_id", type text}, {"event_date", type date}, {"patient_id", type text}, {"department_id", type text},
+				    {"doctor_id", type text}, {"diagnosis_code", type text}, {"admission_type", type text}, {"acuity", type text},
+				    {"age_band", type text}, {"is_unplanned", type logical}, {"admission_wait_minutes", Int64.Type}, {"discharged_by_cutoff", type logical}
+				})
+

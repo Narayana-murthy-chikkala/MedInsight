@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "readmission",
+  "displayName": "Readmission & Financial Analytics",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 810,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EEF4F7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "3fffeb78ece6558484cc",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "3e6b98581f4f5ff8855a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "ba62d20a6e605fd881cd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "5b7129c1f24052d1a225",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "1f93c998a4915f9a94a3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "c628e3a3836252f0b87c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "a2d513dd5dd25c4f9129",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ab36c3cdbfd05b339066",
+      "target": "93c8d163092354288921",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "ab36c3cdbfd05b339066",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "3fffeb78ece6558484cc",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "ba62d20a6e605fd881cd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "5b7129c1f24052d1a225",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "1f93c998a4915f9a94a3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "c628e3a3836252f0b87c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "a2d513dd5dd25c4f9129",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3e6b98581f4f5ff8855a",
+      "target": "93c8d163092354288921",
+      "type": "DataFilter"
+    }
+  ]
+}

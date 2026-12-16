@@ -1,0 +1,9 @@
+department_id,department_name,staffed_beds,observed_days,available_bed_hours,mean_unused_bed_equivalents,peak_daily_occupancy_pct
+D000001,Emergency Medicine,37,731,281315.40,16.03,97.27
+D000002,General Medicine,49,731,250901.05,14.30,100.00
+D000003,Cardiology,33,731,199169.07,11.35,99.86
+D000004,Orthopedics,28,731,139222.52,7.94,99.75
+D000005,Pediatrics,30,731,316435.33,18.04,91.15
+D000006,Neurology,20,731,115592.38,6.59,100.00
+D000007,General Surgery,33,731,125998.75,7.18,99.88
+D000008,Oncology,20,731,71900.05,4.10,100.00

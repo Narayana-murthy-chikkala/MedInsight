@@ -1,0 +1,25 @@
+department_name,acuity,admissions,billed_admissions,mean_treatment_charge_usd,median_treatment_charge_usd
+Cardiology,High,342,332,11044.99,10290.07
+Cardiology,Low,520,514,5640.60,5209.80
+Cardiology,Moderate,988,968,7211.40,6754.27
+Emergency Medicine,High,721,703,2789.52,2626.77
+Emergency Medicine,Low,636,627,1240.13,1177.87
+Emergency Medicine,Moderate,1569,1546,1675.37,1558.96
+General Medicine,High,519,501,3900.53,3673.96
+General Medicine,Low,554,544,1869.93,1767.47
+General Medicine,Moderate,1356,1330,2450.69,2307.59
+General Surgery,High,328,321,16188.91,15570.63
+General Surgery,Low,700,686,8040.24,7613.80
+General Surgery,Moderate,1253,1235,10425.99,9588.88
+Neurology,High,200,195,8897.91,8303.21
+Neurology,Low,268,263,4436.71,4048.48
+Neurology,Moderate,551,541,5974.58,5690.53
+Oncology,High,159,152,14057.81,12858.32
+Oncology,Low,350,346,7413.45,6913.62
+Oncology,Moderate,637,624,9695.92,8931.35
+Orthopedics,High,321,316,13896.02,13182.11
+Orthopedics,Low,585,578,6698.81,6271.02
+Orthopedics,Moderate,1016,989,8602.15,8043.58
+Pediatrics,High,181,175,3785.00,3649.86
+Pediatrics,Low,443,435,1961.12,1840.98
+Pediatrics,Moderate,803,793,2487.41,2336.92

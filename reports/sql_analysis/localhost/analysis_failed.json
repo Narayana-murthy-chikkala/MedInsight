@@ -1,0 +1,63 @@
+{
+  "status": "failed",
+  "phase": "connection",
+  "expected_queries": 42,
+  "reporting_period": {
+    "start_date": "2024-01-01",
+    "observation_cutoff_exclusive": "2026-01-01"
+  },
+  "queries": {},
+  "plans": {},
+  "source_verification": {
+    "tables": {
+      "patients": {
+        "csv_rows": 10000,
+        "csv_sha256": "0fc5d851efceb319f4c1b936b0e223ee612e855077ea5ab0dd6de359c11ea9da",
+        "invalid_source_rows": 0
+      },
+      "departments": {
+        "csv_rows": 8,
+        "csv_sha256": "88d81a82e9f5d7b9883a79f12cae93837e81cef8911625c8918338ce4b040f28",
+        "invalid_source_rows": 0
+      },
+      "doctors": {
+        "csv_rows": 100,
+        "csv_sha256": "184fb6d24290e5f63578c0c4243dfc0365c67b1b0b645911b089113d58f6be0d",
+        "invalid_source_rows": 0
+      },
+      "beds": {
+        "csv_rows": 250,
+        "csv_sha256": "e0e333c85997c3e3961cebc5551b83e8cd1bf6ae1758cc66e10c043ceb22485e",
+        "invalid_source_rows": 0
+      },
+      "admissions": {
+        "csv_rows": 15000,
+        "csv_sha256": "1fc978bad81569fccf00779bd16499e77f458095f7211a68c6de5f4464b9bca1",
+        "invalid_source_rows": 0
+      },
+      "appointments": {
+        "csv_rows": 49500,
+        "csv_sha256": "8c458829f157d03a6793bca7d64603748ee0fd303549cb520434481f335ff49b",
+        "invalid_source_rows": 0
+      },
+      "bed_allocations": {
+        "csv_rows": 15000,
+        "csv_sha256": "84ef1d19272d34cc18a22546c88952d30f384e391487868d37f936652c5e4d30",
+        "invalid_source_rows": 0
+      },
+      "billing": {
+        "csv_rows": 15000,
+        "csv_sha256": "d8c68d6e8b3e0c5240621cf80f7c917917ffc5e3c589078df892dc85a78ed02a",
+        "invalid_source_rows": 0
+      },
+      "feedback": {
+        "csv_rows": 8000,
+        "csv_sha256": "21e80108341ce6243decc80789a1e47eaac2548e82e666357bdc564f1619a7f2",
+        "invalid_source_rows": 0
+      }
+    },
+    "database_checks": {},
+    "views": {}
+  },
+  "error": "PostgreSQL authentication requires a password, and none was available"
+}

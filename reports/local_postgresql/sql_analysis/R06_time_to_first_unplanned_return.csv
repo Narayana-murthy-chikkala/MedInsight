@@ -1,0 +1,5 @@
+return_band,events,event_share_pct
+01 Within 3 days,138,9.46
+02 Over 3 through 7 days,298,20.42
+03 Over 7 through 14 days,415,28.44
+04 Over 14 through 30 days,608,41.67

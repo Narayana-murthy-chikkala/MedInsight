@@ -1,0 +1,54 @@
+{
+  "database": {
+    "database": "medinsight",
+    "version": "19.0",
+    "port": 5432
+  },
+  "import_tables": {
+    "Dim Date": 731,
+    "Dim Department": 8,
+    "Dim Patient": 10000,
+    "Dim Doctor": 100,
+    "Dim Diagnosis": 17,
+    "Dim Bed Service": 3,
+    "Fact Admissions": 15000,
+    "Fact Appointments": 49500,
+    "Fact Bed Days": 8772,
+    "Fact Readmissions": 14775,
+    "Fact Feedback": 7735,
+    "Fact Billing": 14714,
+    "Fact Revenue": 14775,
+    "Model Status": 1
+  },
+  "relationships": 32,
+  "measure_references_verified": 72,
+  "power_query_imports": 14,
+  "appointment_reconciliation": {
+    "raw_rows": 50000,
+    "processed_rows": 49500,
+    "duplicate_payloads_removed": 500,
+    "invalid_records": 0,
+    "postgresql_fact_rows": 49500,
+    "by_status": {
+      "Cancelled": {
+        "raw": 5470,
+        "processed": 5414,
+        "removed": 56
+      },
+      "Completed": {
+        "raw": 41060,
+        "processed": 40657,
+        "removed": 403
+      },
+      "No-show": {
+        "raw": 3470,
+        "processed": 3429,
+        "removed": 41
+      }
+    }
+  },
+  "dax_kpi_checks_prepared": 47,
+  "dax_engine_execution": "not_run",
+  "project": "dashboards/MedInsight.pbip",
+  "files_verified": 27
+}

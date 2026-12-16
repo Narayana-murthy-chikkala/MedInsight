@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "dax_engine_executed": false,
+  "checks": {},
+  "error": "PostgreSQL authentication requires a password, and none was available"
+}

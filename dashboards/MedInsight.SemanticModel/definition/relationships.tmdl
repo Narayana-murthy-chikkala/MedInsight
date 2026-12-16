@@ -1,0 +1,128 @@
+relationship 68782f87-4e52-5a23-ae5f-3231b55ef354
+	fromColumn: 'Fact Admissions'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship 5483d4e9-bf86-5634-af06-3c588bf39d41
+	fromColumn: 'Fact Appointments'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship a652712f-7e12-5298-81e1-4c25e621de55
+	fromColumn: 'Fact Bed Days'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship e1025a9c-3eec-5aef-8519-ce8a36882918
+	fromColumn: 'Fact Readmissions'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship 976e80fa-7863-59c9-9343-fbbe49a6fc66
+	fromColumn: 'Fact Feedback'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship f817f7d0-8124-51cc-9ede-77490d3eca15
+	fromColumn: 'Fact Billing'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship d6993c76-92f1-5376-8e10-cf19dd655cc9
+	fromColumn: 'Fact Revenue'.event_date
+	toColumn: 'Dim Date'.calendar_date
+
+relationship 64843787-aab7-5cd7-b0b9-801b8aba741f
+	fromColumn: 'Fact Admissions'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship 992f7e6a-42b8-5df9-800f-357aabc18f1d
+	fromColumn: 'Fact Appointments'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship 79b1d16d-556e-5d2b-896d-5331ad9005b3
+	fromColumn: 'Fact Bed Days'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship e24b1ed2-eaf3-5bbc-b102-e7d14ec39fda
+	fromColumn: 'Fact Readmissions'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship 32f143a7-456c-5426-a5dd-dd0e4733424d
+	fromColumn: 'Fact Feedback'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship 3d8401d7-bd4a-554b-bd46-05af6487edd1
+	fromColumn: 'Fact Billing'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship e20f2e3c-4399-522b-8605-04df39af7dd6
+	fromColumn: 'Fact Revenue'.department_id
+	toColumn: 'Dim Department'.department_id
+
+relationship e0b531a4-ad8b-5c25-b0b8-1beff022bbb0
+	fromColumn: 'Fact Admissions'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship cec76b2f-f0e0-596d-b968-fcf28fc2617b
+	fromColumn: 'Fact Appointments'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship bdd3124e-35e8-5d08-b9df-dc41c544e360
+	fromColumn: 'Fact Readmissions'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship f5ead78d-0e73-5a69-aa3a-2faf39e54348
+	fromColumn: 'Fact Feedback'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship 3dfce2c0-2845-5ca2-895f-0cff7d0b6e3a
+	fromColumn: 'Fact Billing'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship 37aa48ab-0dca-5946-971c-fc841c71cb12
+	fromColumn: 'Fact Revenue'.patient_id
+	toColumn: 'Dim Patient'.patient_id
+
+relationship 823a8b9a-040c-562b-bc3a-6cac3efb8373
+	fromColumn: 'Fact Admissions'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship 8f692518-cf94-59c9-8789-f8a7c78ec2bf
+	fromColumn: 'Fact Appointments'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship 2a14fc77-0a44-509a-a896-fed7d71122a4
+	fromColumn: 'Fact Readmissions'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship cb2307fe-b188-5b36-9e3a-9876741da309
+	fromColumn: 'Fact Feedback'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship fac191f8-4c57-5e3c-8bb4-8b4f493e8c03
+	fromColumn: 'Fact Billing'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship 57d030f4-68c5-51bb-b2c0-41ad882d37bf
+	fromColumn: 'Fact Revenue'.doctor_id
+	toColumn: 'Dim Doctor'.doctor_id
+
+relationship 3d82c143-90c3-583b-b625-d1ef78bb60f2
+	fromColumn: 'Fact Admissions'.diagnosis_code
+	toColumn: 'Dim Diagnosis'.diagnosis_code
+
+relationship 39b3bbce-8255-5840-9ae4-ed883ccfe670
+	fromColumn: 'Fact Readmissions'.diagnosis_code
+	toColumn: 'Dim Diagnosis'.diagnosis_code
+
+relationship 29aae557-63b9-5a95-a4ac-c65669bfabec
+	fromColumn: 'Fact Feedback'.diagnosis_code
+	toColumn: 'Dim Diagnosis'.diagnosis_code
+
+relationship e2b4b19f-c027-5910-8fda-b3bae2d50596
+	fromColumn: 'Fact Billing'.diagnosis_code
+	toColumn: 'Dim Diagnosis'.diagnosis_code
+
+relationship 9718bb60-82f5-5951-b295-28255c8fc9b0
+	fromColumn: 'Fact Revenue'.diagnosis_code
+	toColumn: 'Dim Diagnosis'.diagnosis_code
+
+relationship e4b00329-51c0-5181-8d96-f01afdc0a10a
+	fromColumn: 'Fact Bed Days'.service_level
+	toColumn: 'Dim Bed Service'.service_level
+

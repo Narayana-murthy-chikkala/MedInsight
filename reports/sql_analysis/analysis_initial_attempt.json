@@ -1,0 +1,737 @@
+{
+  "status": "failed",
+  "phase": "query_execution",
+  "expected_queries": 42,
+  "reporting_period": {
+    "start_date": "2024-01-01",
+    "observation_cutoff_exclusive": "2026-01-01"
+  },
+  "queries": {
+    "A01_monthly_admissions": {
+      "category": "admissions",
+      "question": "How has inpatient volume changed month by month?",
+      "kpi": "Admission starts, month-over-month change, and mean volume for three complete months.",
+      "logic": "Join starts to the month calendar, then use LAG and a trailing window.",
+      "interpretation": "A partial month remains visible and is excluded from comparable growth and rolling averages.",
+      "status": "failed",
+      "error": "syntax error at or near \"trailing\"",
+      "elapsed_ms": 32.11
+    },
+    "A02_yearly_admissions": {
+      "category": "admissions",
+      "question": "How did inpatient demand change across calendar years?",
+      "kpi": "Starts, starts per observed day, and year-over-year growth for complete years.",
+      "logic": "Count time covered by the calendar and compare yearly counts with LAG.",
+      "interpretation": "Per-day volume permits comparison across leap years and partial observation years.",
+      "status": "passed",
+      "row_count": 2,
+      "file": "A02_yearly_admissions.csv",
+      "elapsed_ms": 78.19
+    },
+    "A03_seasonal_demand": {
+      "category": "admissions",
+      "question": "Which calendar seasons have the most admissions per day?",
+      "kpi": "Starts divided by observed days in each meteorological season.",
+      "logic": "Assign seasons by month, aggregate daily counts, and rank per-day rates.",
+      "interpretation": "The calendar uses Northern Hemisphere seasons because the synthetic model peaks in winter.",
+      "status": "passed",
+      "row_count": 4,
+      "file": "A03_seasonal_demand.csv",
+      "elapsed_ms": 70.39
+    },
+    "A04_admission_demographics": {
+      "category": "admissions",
+      "question": "Which age and sex groups account for inpatient starts?",
+      "kpi": "Starts, distinct admitted patients, and share of all starts.",
+      "logic": "Group encounters by age at admission and sex, then use a window total for the denominator.",
+      "interpretation": "A patient can qualify for more than one age band across visits, so distinct counts are not additive.",
+      "status": "passed",
+      "row_count": 18,
+      "file": "A04_admission_demographics.csv",
+      "elapsed_ms": 137.24
+    },
+    "A05_admission_mix_by_month": {
+      "category": "admissions",
+      "question": "What share of starts are emergency, urgent, or elective each month?",
+      "kpi": "Counts by pathway and unplanned share among all admission starts.",
+      "logic": "Separate the three pathways with filtered aggregates and join the month calendar.",
+      "interpretation": "Emergency and urgent both contribute to the unplanned share, while elective is the planned category.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "A05_admission_mix_by_month.csv",
+      "elapsed_ms": 100.61
+    },
+    "A06_same_month_growth": {
+      "category": "admissions",
+      "question": "How does each month's volume compare with the same month one year earlier?",
+      "kpi": "Year-over-year percentage change for pairs of full months.",
+      "logic": "Use LAG at offset 12 over the complete month spine.",
+      "interpretation": "A null growth value indicates missing comparable coverage or a zero prior-year denominator.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "A06_same_month_growth.csv",
+      "elapsed_ms": 106.66
+    },
+    "A07_admissions_by_weekday": {
+      "category": "admissions",
+      "question": "Which weekdays have the highest inpatient demand after accounting for the calendar?",
+      "kpi": "Admission starts per observed occurrence of each weekday and its demand rank.",
+      "logic": "Aggregate daily starts, join all observed days, and use ROW_NUMBER with an explicit tie breaker.",
+      "interpretation": "Weekday differences reflect the simulated booking and admission schedule.",
+      "status": "passed",
+      "row_count": 7,
+      "file": "A07_admissions_by_weekday.csv",
+      "elapsed_ms": 85.28
+    },
+    "B01_daily_hospital_occupancy": {
+      "category": "beds",
+      "question": "How much staffed bed capacity is occupied day by day?",
+      "kpi": "Occupied seconds as a percentage of staffed bed-seconds, plus a weighted seven-day trend.",
+      "logic": "Sum the daily department view and divide rolling occupied seconds by rolling capacity seconds.",
+      "interpretation": "The seventh observed day is the first with a full trailing seven-day value.",
+      "status": "failed",
+      "error": "syntax error at or near \"trailing\"",
+      "elapsed_ms": 3.03
+    },
+    "B02_monthly_department_occupancy": {
+      "category": "beds",
+      "question": "Which departments use the largest share of their staffed bed capacity each month?",
+      "kpi": "Occupied bed-hours divided by available staffed bed-hours before occupancy is deducted.",
+      "logic": "Sum occupied and capacity seconds separately and DENSE_RANK department rates within each month.",
+      "interpretation": "Identical rates share a rank, and the denominator accounts for different department sizes.",
+      "status": "passed",
+      "row_count": 192,
+      "file": "B02_monthly_department_occupancy.csv",
+      "elapsed_ms": 362.87
+    },
+    "B03_length_of_stay_by_service": {
+      "category": "beds",
+      "question": "How long do discharged inpatients stay across departments and levels of acuity?",
+      "kpi": "Mean, median, and 90th percentile stay in days among discharges in the window.",
+      "logic": "Group the discharge cohort and use ordered-set percentile aggregates.",
+      "interpretation": "Long stays affect the mean more than the median, and case mix varies across groups.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "B03_length_of_stay_by_service.csv",
+      "elapsed_ms": 235.42
+    },
+    "B04_department_capacity_headroom": {
+      "category": "beds",
+      "question": "How much unused capacity does each department have across the reporting window?",
+      "kpi": "Available bed-hours, mean unused bed-equivalents, and peak daily occupancy.",
+      "logic": "Aggregate daily capacity minus occupancy and divide by observed hours for mean headroom.",
+      "interpretation": "Bed-equivalents describe time-averaged headroom and do not describe beds free at a particular instant.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "B04_department_capacity_headroom.csv",
+      "elapsed_ms": 394.42
+    },
+    "B05_monthly_hospital_occupancy": {
+      "category": "beds",
+      "question": "How does monthly hospital occupancy change over time?",
+      "kpi": "Capacity-weighted hospital occupancy and percentage-point change since the prior month.",
+      "logic": "Aggregate department-day seconds to month and use LAG on the unrounded rate.",
+      "interpretation": "Observed days identify partial months, which are shown without a month-to-month comparison.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "B05_monthly_hospital_occupancy.csv",
+      "elapsed_ms": 643.3
+    },
+    "B06_bed_turnover": {
+      "category": "beds",
+      "question": "How often are beds released, and how long until they are occupied again?",
+      "kpi": "Releases per 100 staffed bed-days and median gap to the next observed allocation.",
+      "logic": "Use LEAD by bed, count releases within the window, and compute gaps only when the next allocation also starts before cutoff.",
+      "interpretation": "The gap cohort excludes beds without a subsequent observed allocation and may favor shorter gaps.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "B06_bed_turnover.csv",
+      "elapsed_ms": 620.45
+    },
+    "B07_icu_coverage": {
+      "category": "beds",
+      "question": "Can ICU occupancy be calculated from the current inventory?",
+      "kpi": "ICU-occupied bed-hours divided by designated staffed ICU bed-hours, returned as null for current coverage.",
+      "logic": "Audit the inventory labels and return an explicit missing-designation status with total inventory.",
+      "interpretation": "Telemetry and high acuity do not establish ICU designation.",
+      "status": "passed",
+      "row_count": 1,
+      "file": "B07_icu_coverage.csv",
+      "elapsed_ms": 5.64
+    },
+    "W01_admission_wait_by_department": {
+      "category": "waiting_times",
+      "question": "Which admitting departments have the longest waits?",
+      "kpi": "Mean, median, 90th and 95th percentile minutes from arrival to admission.",
+      "logic": "Calculate ordered-set percentiles over the in-window admission cohort.",
+      "interpretation": "Tail percentiles quantify delays that a typical or mean wait can conceal.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "W01_admission_wait_by_department.csv",
+      "elapsed_ms": 282.59
+    },
+    "W02_monthly_outpatient_wait": {
+      "category": "waiting_times",
+      "question": "How do outpatient waits and the frequency of long delays change over time?",
+      "kpi": "Mean and median wait and share waiting at least 30 minutes among completed consultations.",
+      "logic": "Filter to completed visits and join the monthly calendar to include zero-volume months.",
+      "interpretation": "Cancelled and no-show visits have no observed wait and are excluded from the denominator.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "W02_monthly_outpatient_wait.csv",
+      "elapsed_ms": 112.85
+    },
+    "W03_peak_admission_arrival_hours": {
+      "category": "waiting_times",
+      "question": "At what local arrival hours do admitted patients wait the longest?",
+      "kpi": "Arrivals, median wait, 90th percentile wait, and wait rank by local clock hour.",
+      "logic": "Group arrivals of in-window admissions by hour and rank unrounded median waits.",
+      "interpretation": "This measures waits among patients ultimately admitted, so it cannot represent all emergency arrivals.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "W03_peak_admission_arrival_hours.csv",
+      "elapsed_ms": 94.44
+    },
+    "W04_peak_outpatient_hours": {
+      "category": "waiting_times",
+      "question": "Which scheduled clinic hours carry high volume and long waits?",
+      "kpi": "Scheduled and completed visits, mean completed wait, and 90th percentile completed wait by scheduled hour.",
+      "logic": "Group all booking statuses by scheduled hour and use filtered counts for completed appointments.",
+      "interpretation": "Volume is based on booking slots and the wait metrics are based on actual attendance.",
+      "status": "passed",
+      "row_count": 9,
+      "file": "W04_peak_outpatient_hours.csv",
+      "elapsed_ms": 171.2
+    },
+    "W05_cancellation_and_no_show_by_department": {
+      "category": "waiting_times",
+      "question": "Which departments lose the largest shares of booked slots to cancellations or no-shows?",
+      "kpi": "Cancelled and no-show bookings each divided by all scheduled bookings in the department.",
+      "logic": "Count mutually exclusive status outcomes from the appointment grain with conditional aggregation.",
+      "interpretation": "The rates represent booking outcomes and use the same denominator for comparison.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "W05_cancellation_and_no_show_by_department.csv",
+      "elapsed_ms": 92.06
+    },
+    "W06_no_shows_by_channel_and_lead_time": {
+      "category": "waiting_times",
+      "question": "How do no-shows vary by booking channel and lead time?",
+      "kpi": "No-shows per booking that stayed scheduled, alongside the number of prior cancellations.",
+      "logic": "Bucket elapsed booking lead days and divide no-shows by completed plus no-show bookings.",
+      "interpretation": "Lead time and channel comparisons are descriptive because the simulation does not assign them as interventions.",
+      "status": "passed",
+      "row_count": 12,
+      "file": "W06_no_shows_by_channel_and_lead_time.csv",
+      "elapsed_ms": 233.21
+    },
+    "W07_department_weekend_delays": {
+      "category": "waiting_times",
+      "question": "How do department clinic waits differ between weekdays and weekends?",
+      "kpi": "Completed visits, median wait and 90th percentile wait, ranked by median within day type.",
+      "logic": "Split local scheduled dates by ISO weekday and compare the completed visit distributions.",
+      "interpretation": "Weekend rankings may reflect small or different appointment mixes, so compare encounter counts alongside wait estimates.",
+      "status": "passed",
+      "row_count": 16,
+      "file": "W07_department_weekend_delays.csv",
+      "elapsed_ms": 102.34
+    },
+    "D01_department_monthly_scorecard": {
+      "category": "departments",
+      "question": "How do inpatient activity and clinic workload change together by department?",
+      "kpi": "Admissions, scheduled and completed appointments, and mean waits for each modality.",
+      "logic": "Join pre-aggregated facts on month and department so one admission cannot multiply appointment rows.",
+      "interpretation": "Inpatient waits use admissions and outpatient waits use completed visits, with null means for empty groups.",
+      "status": "passed",
+      "row_count": 192,
+      "file": "D01_department_monthly_scorecard.csv",
+      "elapsed_ms": 225.2
+    },
+    "D02_department_patient_reach": {
+      "category": "departments",
+      "question": "How many different patients are seen by each department across inpatient and completed outpatient care?",
+      "kpi": "Distinct patients for each modality and distinct patients across both.",
+      "logic": "Union modality records and group by department with filtered distinct counts.",
+      "interpretation": "A patient can appear in both modalities and in several departments, so these counts are not additive.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "D02_department_patient_reach.csv",
+      "elapsed_ms": 514.27
+    },
+    "D03_doctor_workloads": {
+      "category": "departments",
+      "question": "How are recorded encounters distributed among doctors within each department?",
+      "kpi": "Attending admissions, completed consultations, and within-department rank by combined count.",
+      "logic": "Aggregate the two encounter tables by doctor before joining to the roster.",
+      "interpretation": "The combined count is an activity measure and does not account for staffing hours or case complexity.",
+      "status": "passed",
+      "row_count": 100,
+      "file": "D03_doctor_workloads.csv",
+      "elapsed_ms": 123.02
+    },
+    "D04_department_throughput_and_los": {
+      "category": "departments",
+      "question": "How many patients are discharged per staffed bed-day alongside typical length of stay?",
+      "kpi": "Discharges per 100 staffed bed-days, occupancy, and median length of stay for discharges.",
+      "logic": "Summarize discharges and daily capacity separately before joining department metrics.",
+      "interpretation": "Throughput should be read with stay duration and case mix rather than as a clinical performance rating.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "D04_department_throughput_and_los.csv",
+      "elapsed_ms": 452.45
+    },
+    "D05_department_treatment_cost_by_acuity": {
+      "category": "departments",
+      "question": "How do the treatment charges of billed admissions vary by department and acuity?",
+      "kpi": "Mean and median treatment charge in USD among admissions with a bill issued by cutoff.",
+      "logic": "Use the admission-grain view with its optional one-to-one bill relationship and count billing coverage.",
+      "interpretation": "Charges are simulated billed amounts and do not measure provider costs or clinical quality.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "D05_department_treatment_cost_by_acuity.csv",
+      "elapsed_ms": 264.82
+    },
+    "D06_department_satisfaction": {
+      "category": "departments",
+      "question": "How do satisfaction scores and survey coverage differ by admitting department?",
+      "kpi": "Surveys per completed eligible stay, mean rating, and ratings of 4 or 5 as a percentage of responses.",
+      "logic": "Use surveys submitted by cutoff and only in-window admissions discharged by cutoff.",
+      "interpretation": "Scores describe respondents and survey coverage indicates how selectively those scores represent the cohort.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "D06_department_satisfaction.csv",
+      "elapsed_ms": 95.54
+    },
+    "D07_satisfaction_by_admission_wait": {
+      "category": "departments",
+      "question": "How do respondent ratings vary with recorded admission waits?",
+      "kpi": "Survey responses, mean rating, and favorable response share in each wait band.",
+      "logic": "Bucket wait minutes for eligible survey responses and aggregate ratings within bands.",
+      "interpretation": "The pattern is a simulated association and may also reflect acuity, department, or respondent selection.",
+      "status": "passed",
+      "row_count": 4,
+      "file": "D07_satisfaction_by_admission_wait.csv",
+      "elapsed_ms": 44.17
+    },
+    "R01_unplanned_readmission_overall": {
+      "category": "readmissions",
+      "question": "What share of eligible discharges are followed by an unplanned inpatient return within 7 or 30 days?",
+      "kpi": "Index discharges with a qualifying return divided by discharges with full follow-up at that horizon.",
+      "logic": "Count each index discharge once per horizon and exclude right-censored discharges from both numerator and denominator.",
+      "interpretation": "An elective return neither qualifies nor hides a later urgent or emergency return in the window.",
+      "status": "passed",
+      "row_count": 2,
+      "file": "R01_unplanned_readmission_overall.csv",
+      "elapsed_ms": 197.08
+    },
+    "R02_readmission_by_discharge_month": {
+      "category": "readmissions",
+      "question": "How do observed 7-day and 30-day readmission rates vary by discharge month?",
+      "kpi": "Horizon-specific follow-up coverage, qualifying discharges, and rate within each calendar month.",
+      "logic": "Use the discharge date to establish cohorts and the calendar to show months with zero eligible discharges.",
+      "interpretation": "Late-window cohorts have fewer fully observed discharges, so compare coverage alongside rates.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "R02_readmission_by_discharge_month.csv",
+      "elapsed_ms": 161.07
+    },
+    "R03_readmission_by_department_and_acuity": {
+      "category": "readmissions",
+      "question": "Which admitting departments and acuity groups show higher observed 30-day returns?",
+      "kpi": "Unplanned 30-day returns per eligible index discharge in each department and acuity group.",
+      "logic": "Attribute each outcome to the department and acuity of the index stay.",
+      "interpretation": "Small denominators and case-mix differences limit comparison of unadjusted department rates.",
+      "status": "passed",
+      "row_count": 24,
+      "file": "R03_readmission_by_department_and_acuity.csv",
+      "elapsed_ms": 182.12
+    },
+    "R04_readmission_demographics": {
+      "category": "readmissions",
+      "question": "How do observed short- and longer-horizon returns differ by age and sex?",
+      "kpi": "Rates among fully observed discharges at each horizon, stratified by index age band and sex.",
+      "logic": "Group the index cohort and use conditional aggregation for separate 7-day and 30-day denominators.",
+      "interpretation": "Each cell describes stays rather than distinct patients and may contain multiple stays by one patient.",
+      "status": "passed",
+      "row_count": 18,
+      "file": "R04_readmission_demographics.csv",
+      "elapsed_ms": 163.31
+    },
+    "R05_readmission_by_length_of_stay": {
+      "category": "readmissions",
+      "question": "How are 30-day unplanned returns distributed across index stay lengths?",
+      "kpi": "Eligible index stays and 30-day readmission rate within length-of-stay bands.",
+      "logic": "Bucket the index stay by elapsed days and restrict to complete 30-day follow-up.",
+      "interpretation": "Differences are descriptive and may reflect patient mix and the underlying simulation.",
+      "status": "passed",
+      "row_count": 5,
+      "file": "R05_readmission_by_length_of_stay.csv",
+      "elapsed_ms": 158.83
+    },
+    "R06_time_to_first_unplanned_return": {
+      "category": "readmissions",
+      "question": "When do qualifying first unplanned returns occur after discharge?",
+      "kpi": "Return counts and percentage of all qualifying 30-day unplanned events by elapsed time band.",
+      "logic": "Use the first qualifying return per eligible index and bucket elapsed seconds at 3, 7, and 14 days.",
+      "interpretation": "The denominator consists of readmitted discharges, so the percentages describe timing rather than risk.",
+      "status": "passed",
+      "row_count": 4,
+      "file": "R06_time_to_first_unplanned_return.csv",
+      "elapsed_ms": 214.6
+    },
+    "R07_diagnosis_coverage": {
+      "category": "readmissions",
+      "question": "Can 7-day or 30-day readmissions be measured by index diagnosis?",
+      "kpi": "Returns per fully observed discharge for each diagnosis, unavailable without diagnosis codes.",
+      "logic": "Report total eligible denominators with an explicit missing-diagnosis status and null diagnosis-specific rates.",
+      "interpretation": "The coverage status describes data collection. Acuity and department are available as separate strata.",
+      "status": "passed",
+      "row_count": 1,
+      "file": "R07_diagnosis_coverage.csv",
+      "elapsed_ms": 169.91
+    },
+    "F01_monthly_billed_charges": {
+      "category": "finance",
+      "question": "How do gross billed charges and their monthly trend change across the window?",
+      "kpi": "Gross charges by bill month, month-over-month growth, and three-month rolling mean of full months.",
+      "logic": "Aggregate by bill issuance, join the month spine, and apply LAG and a trailing window.",
+      "interpretation": "Gross billed charges are a billing activity measure. Recognized revenue and dated cash collections are unavailable.",
+      "status": "failed",
+      "error": "syntax error at or near \"trailing\"",
+      "elapsed_ms": 6.75
+    },
+    "F02_yearly_billing_mix": {
+      "category": "finance",
+      "question": "How do yearly billed charges break down into room, treatment, medications, and diagnostics?",
+      "kpi": "Component totals, annual gross charges, and gross charges per issued bill.",
+      "logic": "Sum the reconciled billing components once per issued bill year.",
+      "interpretation": "The annual totals use bill time and can include charges from earlier admission cohorts.",
+      "status": "passed",
+      "row_count": 2,
+      "file": "F02_yearly_billing_mix.csv",
+      "elapsed_ms": 85.48
+    },
+    "F03_treatment_charges_by_department": {
+      "category": "finance",
+      "question": "Which departments have the greatest treatment charges per bill and highest treatment shares?",
+      "kpi": "Median and 90th percentile treatment charge and treatment dollars as a percentage of total billed charges.",
+      "logic": "Group by billing department and apply percentiles to the individual bill amounts.",
+      "interpretation": "A high treatment share can reflect a different mix of room charges, procedures, or acuity.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "F03_treatment_charges_by_department.csv",
+      "elapsed_ms": 350.14
+    },
+    "F04_insurance_coverage_by_payer": {
+      "category": "finance",
+      "question": "How much of billed charges is covered by insurance for each payer category?",
+      "kpi": "Covered dollars, patient responsibility, and covered dollars divided by gross billed dollars.",
+      "logic": "Join bills to the patient's payer type and aggregate dollar totals before taking the ratio.",
+      "interpretation": "A coverage amount is an assigned payer share and does not document insurer cash received.",
+      "status": "passed",
+      "row_count": 3,
+      "file": "F04_insurance_coverage_by_payer.csv",
+      "elapsed_ms": 81.6
+    },
+    "F05_open_patient_balances": {
+      "category": "finance",
+      "question": "What patient amounts remain outstanding across payer and payment-status groups?",
+      "kpi": "Outstanding patient dollars and percentage of issued bills with a positive patient balance.",
+      "logic": "Subtract patient-paid amounts from patient responsibility and group by payer and payment status.",
+      "interpretation": "Outstanding balances exclude the assigned insurance portion and use the recorded payment status.",
+      "status": "passed",
+      "row_count": 9,
+      "file": "F05_open_patient_balances.csv",
+      "elapsed_ms": 427.73
+    },
+    "F06_department_billing_concentration": {
+      "category": "finance",
+      "question": "How concentrated are billing activity and patient balances across departments?",
+      "kpi": "Department share of gross charges, recorded patient collection percentage, and charge rank.",
+      "logic": "Aggregate bills by department before computing the window total and dense rank.",
+      "interpretation": "The collection percentage is recorded patient payments divided by patient responsibility for the included bills.",
+      "status": "passed",
+      "row_count": 8,
+      "file": "F06_department_billing_concentration.csv",
+      "elapsed_ms": 318.18
+    },
+    "F07_open_balances_by_bill_age": {
+      "category": "finance",
+      "question": "How old are the bills associated with recorded open patient balances?",
+      "kpi": "Count of open bills and recorded outstanding dollars by age of the bill at the reporting cutoff.",
+      "logic": "Bucket bill age relative to the cutoff and aggregate only positive recorded balances.",
+      "interpretation": "Bill age is observable, but payment event timestamps are unavailable for historical receivables reconstruction.",
+      "status": "passed",
+      "row_count": 4,
+      "file": "F07_open_balances_by_bill_age.csv",
+      "elapsed_ms": 45.31
+    }
+  },
+  "plans": {
+    "reference_daily_occupancy": {
+      "status": "passed",
+      "planning_ms": 0.613,
+      "execution_ms": 5537.565,
+      "output_rows": 731.0,
+      "file": "plan_reference_daily_occupancy.json"
+    },
+    "slice_based_daily_occupancy": {
+      "status": "passed",
+      "planning_ms": 1.375,
+      "execution_ms": 355.167,
+      "output_rows": 731.0,
+      "file": "plan_slice_based_daily_occupancy.json"
+    },
+    "B01_daily_hospital_occupancy": {
+      "status": "failed",
+      "error": "syntax error at or near \"trailing\""
+    },
+    "D01_department_monthly_scorecard": {
+      "status": "passed",
+      "planning_ms": 4.761,
+      "execution_ms": 240.802,
+      "output_rows": 192.0,
+      "file": "plan_D01_department_monthly_scorecard.json"
+    },
+    "R01_unplanned_readmission_overall": {
+      "status": "passed",
+      "planning_ms": 0.641,
+      "execution_ms": 57.89,
+      "output_rows": 2.0,
+      "file": "plan_R01_unplanned_readmission_overall.json"
+    },
+    "R02_readmission_by_discharge_month": {
+      "status": "passed",
+      "planning_ms": 0.477,
+      "execution_ms": 40.725,
+      "output_rows": 24.0,
+      "file": "plan_R02_readmission_by_discharge_month.json"
+    }
+  },
+  "source_verification": {
+    "tables": {
+      "patients": {
+        "csv_rows": 10000,
+        "csv_sha256": "0fc5d851efceb319f4c1b936b0e223ee612e855077ea5ab0dd6de359c11ea9da",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 10000,
+          "database_rows": 10000,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "departments": {
+        "csv_rows": 8,
+        "csv_sha256": "88d81a82e9f5d7b9883a79f12cae93837e81cef8911625c8918338ce4b040f28",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 8,
+          "database_rows": 8,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "doctors": {
+        "csv_rows": 100,
+        "csv_sha256": "184fb6d24290e5f63578c0c4243dfc0365c67b1b0b645911b089113d58f6be0d",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 100,
+          "database_rows": 100,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "beds": {
+        "csv_rows": 250,
+        "csv_sha256": "e0e333c85997c3e3961cebc5551b83e8cd1bf6ae1758cc66e10c043ceb22485e",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 250,
+          "database_rows": 250,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "admissions": {
+        "csv_rows": 15000,
+        "csv_sha256": "1fc978bad81569fccf00779bd16499e77f458095f7211a68c6de5f4464b9bca1",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 15000,
+          "database_rows": 15000,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "appointments": {
+        "csv_rows": 49500,
+        "csv_sha256": "8c458829f157d03a6793bca7d64603748ee0fd303549cb520434481f335ff49b",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 49500,
+          "database_rows": 49500,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "bed_allocations": {
+        "csv_rows": 15000,
+        "csv_sha256": "84ef1d19272d34cc18a22546c88952d30f384e391487868d37f936652c5e4d30",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 15000,
+          "database_rows": 15000,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "billing": {
+        "csv_rows": 15000,
+        "csv_sha256": "d8c68d6e8b3e0c5240621cf80f7c917917ffc5e3c589078df892dc85a78ed02a",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 15000,
+          "database_rows": 15000,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "feedback": {
+        "csv_rows": 8000,
+        "csv_sha256": "21e80108341ce6243decc80789a1e47eaac2548e82e666357bdc564f1619a7f2",
+        "invalid_source_rows": 0,
+        "after": {
+          "staged_rows": 8000,
+          "database_rows": 8000,
+          "missing_keys": 0,
+          "unexpected_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "database_checks": {
+      "admissions_missing_allocation_or_bill": 0,
+      "allocation_department_or_timestamp_mismatch": 0,
+      "overlap_or_insufficient_bed_turnover": 0,
+      "billing_or_feedback_at_or_before_discharge": 0,
+      "overlapping_inpatient_and_outpatient_encounters": 0
+    },
+    "views": {
+      "v_admission_details": 15000,
+      "v_appointment_details": 49500,
+      "v_bed_occupancy_intervals": 15000
+    }
+  },
+  "connection": {
+    "database": "medinsight_test_analytics",
+    "server_version": "19.0",
+    "server_port": 62322
+  },
+  "verified_source_rows": 112858,
+  "checks": {
+    "calendar_days": {
+      "actual": "731",
+      "expected": "731",
+      "passed": true
+    },
+    "admission_view_grain": {
+      "actual": "15000",
+      "expected": "15000",
+      "passed": true
+    },
+    "appointment_view_grain": {
+      "actual": "49500",
+      "expected": "49500",
+      "passed": true
+    },
+    "discharge_view_grain": {
+      "actual": "14775",
+      "expected": "14775",
+      "passed": true
+    },
+    "billing_view_grain": {
+      "actual": "14714",
+      "expected": "14714",
+      "passed": true
+    },
+    "monthly_scorecard_admissions": {
+      "actual": "15000",
+      "expected": "15000",
+      "passed": true
+    },
+    "monthly_scorecard_appointments": {
+      "actual": "49500",
+      "expected": "49500",
+      "passed": true
+    },
+    "bed_capacity_date_department_grain": {
+      "actual": "5848",
+      "expected": "5848",
+      "passed": true
+    },
+    "invalid_bed_usage_or_capacity": {
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    "occupied_seconds_reconcile": {
+      "actual": "10387675620",
+      "expected": "10387675620.000000",
+      "passed": true
+    },
+    "readmission_7d_eligible": {
+      "actual": "14578",
+      "expected": "14578",
+      "passed": true
+    },
+    "readmission_30d_eligible": {
+      "actual": "14001",
+      "expected": "14001",
+      "passed": true
+    },
+    "readmission_7d_events": {
+      "actual": "457",
+      "expected": "457",
+      "passed": true
+    },
+    "readmission_30d_events": {
+      "actual": "1459",
+      "expected": "1459",
+      "passed": true
+    },
+    "gross_billing_reconciliation": {
+      "actual": "223712517.68",
+      "expected": "223712517.68",
+      "passed": true
+    },
+    "patient_responsibility_reconciliation": {
+      "actual": "58358522.50",
+      "expected": "58358522.50",
+      "passed": true
+    },
+    "daily_occupancy_reference_equivalence": {
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    }
+  },
+  "failed_queries": [
+    "A01_monthly_admissions",
+    "B01_daily_hospital_occupancy",
+    "F01_monthly_billed_charges"
+  ],
+  "failed_plans": [
+    "B01_daily_hospital_occupancy"
+  ],
+  "error": "One or more analytical queries or plans failed; see the run report"
+}

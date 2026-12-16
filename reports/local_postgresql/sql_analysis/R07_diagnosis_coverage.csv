@@ -1,0 +1,17 @@
+diagnosis_code,diagnosis_name,eligible_7d,eligible_30d,events_7d,events_30d,diagnosis_readmission_7d_pct,diagnosis_readmission_30d_pct,coverage_status
+SIM-CAR-1,Rhythm and conduction disorder,1034,985,21,86,2.03,8.73,modeled
+SIM-CAR-2,Heart failure or ischemic event,763,731,26,73,3.41,9.99,modeled
+SIM-EMR-1,Observation after injury,1416,1361,49,148,3.46,10.87,modeled
+SIM-EMR-2,Acute undifferentiated illness,1430,1374,44,149,3.08,10.84,modeled
+SIM-MED-1,Respiratory illness,1291,1248,40,134,3.10,10.74,modeled
+SIM-MED-2,Systemic infection,1060,1018,29,106,2.74,10.41,modeled
+SIM-NEU-1,Seizure or neurologic observation,536,516,18,55,3.36,10.66,modeled
+SIM-NEU-2,Acute cerebrovascular event,451,426,13,35,2.88,8.22,modeled
+SIM-ONC-1,Scheduled cancer care,698,675,24,77,3.44,11.41,modeled
+SIM-ONC-2,Acute complication of cancer care,413,396,15,44,3.63,11.11,modeled
+SIM-ORT-1,Degenerative joint condition,1154,1110,45,113,3.90,10.18,modeled
+SIM-ORT-2,Fracture or acute orthopedic injury,716,681,19,61,2.65,8.96,modeled
+SIM-PED-1,Pediatric respiratory illness,931,889,27,102,2.90,11.47,modeled
+SIM-PED-2,Acute pediatric infection,462,447,12,50,2.60,11.19,modeled
+SIM-SUR-1,Elective abdominal condition,1349,1294,40,139,2.97,10.74,modeled
+SIM-SUR-2,Acute surgical abdominal condition,874,850,35,87,4.00,10.24,modeled

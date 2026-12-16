@@ -1,0 +1,156 @@
+table 'Dim Date'
+	lineageTag: 296b1669-e91c-592f-94f1-99988983d8d3
+	dataCategory: Time
+
+	column calendar_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 3a0f7c90-c8b6-50bd-9795-7a83e8a953e7
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16a31e99-e2b0-5322-8aac-286482b81d4f
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 24d4273a-e5aa-5343-9119-c5f0a3524605
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e017569-449d-5548-be92-b2075b68579a
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+	column quarter_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 88aa543e-8c77-5fd4-a5cb-3a2a34e42fe4
+		summarizeBy: none
+		sourceColumn: quarter_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 74f2bc07-bbd2-5b7c-b114-008308836715
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		lineageTag: c984f944-e531-57b3-9c5e-64d7c66d83be
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0ffa06f3-9185-573d-9edf-9230a78f5dcd
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_month
+		dataType: string
+		lineageTag: 7f5c62f7-b37a-5fbd-9f12-04e5fba1e64d
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_key
+
+	column year_month_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 84ab7c90-6a38-572c-ae62-7a4dd5a8e932
+		summarizeBy: none
+		sourceColumn: year_month_key
+
+	column iso_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 53658112-d077-5479-bce1-13cb7690576f
+		summarizeBy: none
+		sourceColumn: iso_year
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 0729e1a4-bf0b-5eb6-a39b-440300e874d8
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 34cdaa37-8c7f-5385-9a63-133be766b9ec
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column weekday_number
+		dataType: int64
+		formatString: 0
+		lineageTag: dcb4cff2-1ec7-5ec4-9e59-b79f60c1def2
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+	column weekday_name
+		dataType: string
+		lineageTag: 9b0c3219-5979-56c0-a63d-3899a38afd90
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_number
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: e2ffe1a0-0d30-527b-bbd7-541a1986fd43
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_observed
+		dataType: boolean
+		lineageTag: e900e37b-3f55-57c8-8fc4-101c7b1a73ef
+		summarizeBy: none
+		sourceColumn: is_observed
+
+	column is_complete_month
+		dataType: boolean
+		lineageTag: 4c510993-35fc-582a-911c-6393414a3cf6
+		summarizeBy: none
+		sourceColumn: is_complete_month
+
+	column is_complete_year
+		dataType: boolean
+		lineageTag: e3723407-001b-530d-a6b9-ee35344022e9
+		summarizeBy: none
+		sourceColumn: is_complete_year
+
+	partition 'Dim Date' = m
+		mode: import
+		source =
+				fxMedInsightView("dim_date", {
+				    {"calendar_date", type date}, {"date_key", Int64.Type}, {"calendar_year", Int64.Type},
+				    {"calendar_quarter", Int64.Type}, {"quarter_start", type date}, {"month_number", Int64.Type},
+				    {"month_name", type text}, {"month_start", type date}, {"year_month", type text}, {"year_month_key", Int64.Type},
+				    {"iso_year", Int64.Type}, {"iso_week", Int64.Type}, {"week_start", type date}, {"weekday_number", Int64.Type},
+				    {"weekday_name", type text}, {"is_weekend", type logical}, {"is_observed", type logical},
+				    {"is_complete_month", type logical}, {"is_complete_year", type logical}
+				})
+

@@ -1,0 +1,13 @@
+booking_channel,lead_band,bookings,cancellations,stayed_scheduled,no_shows,pct_of_stayed_scheduled
+Online,01 Under 2 days,2824,294,2530,200,7.91
+Online,02 2–6 days,10085,1083,9002,723,8.03
+Online,03 7–13 days,5812,708,5104,393,7.70
+Online,04 14+ days,4564,498,4066,305,7.50
+Phone,01 Under 2 days,2145,234,1911,155,8.11
+Phone,02 2–6 days,7613,840,6773,519,7.66
+Phone,03 7–13 days,4498,460,4038,308,7.63
+Phone,04 14+ days,3536,393,3143,239,7.60
+Referral,01 Under 2 days,1048,112,936,66,7.05
+Referral,02 2–6 days,3658,396,3262,249,7.63
+Referral,03 7–13 days,2087,212,1875,163,8.69
+Referral,04 14+ days,1630,184,1446,109,7.54

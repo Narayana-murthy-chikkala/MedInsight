@@ -1,0 +1,160 @@
+table 'Fact Billing'
+	lineageTag: 208c9772-d417-589e-9e0e-c7b3c57ac13d
+
+	measure 'Issued Bills' = COALESCE(COUNTROWS('Fact Billing'), 0)
+		formatString: #,0
+		displayFolder: Billing and balances
+		lineageTag: 6b25c3e0-a821-5ad5-83c0-6a41017813d1
+
+	measure 'Gross Billed USD' = SUM('Fact Billing'[gross_charge])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: 8d6f2f02-8a6b-54ed-932b-923ed45e9cce
+
+	measure 'Billed Treatment USD' = SUM('Fact Billing'[treatment_charge])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: 3f91b858-d64f-5263-906c-4e16a1079272
+
+	measure 'Mean Billed Treatment USD' = AVERAGE('Fact Billing'[treatment_charge])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: ec660c67-113f-57ce-bd86-8a0dfe98bc62
+
+	measure 'Median Billed Treatment USD' = MEDIAN('Fact Billing'[treatment_charge])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: e51dca15-50db-55d9-8c96-ab04ff37f6f4
+
+	measure 'Assigned Insurance Coverage USD' = SUM('Fact Billing'[insurance_covered])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: 52f302be-43ea-5c02-8599-c88a87c258a2
+
+	measure 'Assigned Insurance Coverage Rate' = DIVIDE([Assigned Insurance Coverage USD], [Gross Billed USD])
+		formatString: 0.00%
+		displayFolder: Billing and balances
+		lineageTag: ca78b754-1147-57a4-9efc-2eabf4834952
+
+	measure 'Patient Responsibility USD' = SUM('Fact Billing'[patient_responsibility])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: 92a587cb-6127-5c7b-a925-141a97d5e856
+
+	measure 'Recorded Patient Paid USD' = SUM('Fact Billing'[patient_paid])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: bb01a9cb-7955-51f3-b9ab-26f0f4190146
+
+	measure 'Outstanding Patient USD' = SUM('Fact Billing'[patient_outstanding])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Billing and balances
+		lineageTag: 6d4d2f2c-ce64-568d-969e-29a124caf6b9
+
+	measure 'Recorded Patient Collection Rate' = DIVIDE([Recorded Patient Paid USD], [Patient Responsibility USD])
+		formatString: 0.00%
+		displayFolder: Billing and balances
+		lineageTag: af72c395-6f4b-5b57-8ad8-2c14bb71e884
+
+	column bill_id
+		dataType: string
+		isHidden
+		lineageTag: bfb021b6-ffd9-5221-a74e-8722a0ccc946
+		summarizeBy: none
+		sourceColumn: bill_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 4f9536a8-c26e-5f6a-9a04-9d9e90e0e94c
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: b3e5fcb8-5bb3-5a7e-bc9d-9e5326dba049
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: 34bc5dd3-2543-5daa-a959-eb8a77c7c28e
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: 261f241c-c035-51e1-b743-9af251fb1b5a
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 03fd8d7c-2397-5dba-bb94-9a16c63104e2
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column gross_charge
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 024a2525-8659-56ed-bd29-dd5c4210f64d
+		summarizeBy: none
+		sourceColumn: gross_charge
+
+	column treatment_charge
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: f61abe77-4926-5155-98ba-a89c792edb01
+		summarizeBy: none
+		sourceColumn: treatment_charge
+
+	column insurance_covered
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 99aa1fef-c96c-5e2e-b58c-4ee2ed88614c
+		summarizeBy: none
+		sourceColumn: insurance_covered
+
+	column patient_responsibility
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 637c081a-85ad-5269-bb4c-6e5379b3d00a
+		summarizeBy: none
+		sourceColumn: patient_responsibility
+
+	column patient_paid
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 2d5dd1c4-26e1-5517-9113-529f83ed5489
+		summarizeBy: none
+		sourceColumn: patient_paid
+
+	column patient_outstanding
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: bec8bc49-09a7-59f0-9d7b-0bef129416e0
+		summarizeBy: none
+		sourceColumn: patient_outstanding
+
+	column payment_status
+		dataType: string
+		lineageTag: 9d0f8526-d7f7-5a22-a9e2-b36c3d48cd8d
+		summarizeBy: none
+		sourceColumn: payment_status
+
+	partition 'Fact Billing' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_billing", {
+				    {"bill_id", type text}, {"event_date", type date}, {"patient_id", type text}, {"department_id", type text}, {"doctor_id", type text},
+				    {"diagnosis_code", type text}, {"gross_charge", Currency.Type}, {"treatment_charge", Currency.Type}, {"insurance_covered", Currency.Type},
+				    {"patient_responsibility", Currency.Type}, {"patient_paid", Currency.Type}, {"patient_outstanding", Currency.Type}, {"payment_status", type text}
+				})
+

@@ -1,0 +1,5 @@
+age_band,bills_with_balance,patient_outstanding_usd,open_balance_share_pct
+01 1–30 days,178,722777.36,5.00
+02 31–60 days,163,649765.57,4.49
+03 61–90 days,142,597438.45,4.13
+04 91+ days,3259,12491451.29,86.38

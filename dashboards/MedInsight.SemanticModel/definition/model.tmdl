@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PgServer","PgDatabase","fxMedInsightView","Dim Date","Dim Department","Dim Patient","Dim Doctor","Dim Diagnosis","Dim Bed Service","Model Status","Fact Admissions","Fact Appointments","Fact Bed Days","Fact Readmissions","Fact Feedback","Fact Billing","Fact Revenue"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim Date'
+ref table 'Dim Department'
+ref table 'Dim Patient'
+ref table 'Dim Doctor'
+ref table 'Dim Diagnosis'
+ref table 'Dim Bed Service'
+ref table 'Fact Admissions'
+ref table 'Fact Appointments'
+ref table 'Fact Bed Days'
+ref table 'Fact Readmissions'
+ref table 'Fact Feedback'
+ref table 'Fact Billing'
+ref table 'Fact Revenue'
+ref table 'Model Status'
+
+ref cultureInfo en-US
+

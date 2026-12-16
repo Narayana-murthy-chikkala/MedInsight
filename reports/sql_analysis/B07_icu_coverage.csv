@@ -1,0 +1,2 @@
+inventory_beds,staffed_icu_beds,icu_occupied_seconds,icu_capacity_seconds,icu_occupancy_pct,coverage_status
+250,21,1050096180,1326326400,79.17,modeled

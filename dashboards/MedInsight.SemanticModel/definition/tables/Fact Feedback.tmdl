@@ -1,0 +1,100 @@
+table 'Fact Feedback'
+	lineageTag: c9f74372-01c3-5a43-a284-daf0166c2eb6
+
+	measure 'Survey Responses' = COALESCE(COUNTROWS('Fact Feedback'), 0)
+		formatString: #,0
+		displayFolder: Patient satisfaction
+		lineageTag: 02672aba-e745-5b8b-9db6-4dac0666e06c
+
+	measure 'Survey Response Coverage' = DIVIDE([Survey Responses], [Admissions Discharged by Cutoff])
+		formatString: 0.00%
+		displayFolder: Patient satisfaction
+		lineageTag: 2e8b0182-ab9a-5f45-b665-241355ae803c
+
+	measure 'Mean Satisfaction Rating' = AVERAGE('Fact Feedback'[rating])
+		formatString: #,0.00
+		displayFolder: Patient satisfaction
+		lineageTag: db488e86-d753-5a23-a4f4-e3da6db41741
+
+	measure 'Favorable Satisfaction Rate' = DIVIDE(CALCULATE([Survey Responses], KEEPFILTERS('Fact Feedback'[rating] >= 4)), [Survey Responses])
+		formatString: 0.00%
+		displayFolder: Patient satisfaction
+		lineageTag: 9885b9db-9d84-5a22-b2a4-179378beb0d3
+
+	column feedback_id
+		dataType: string
+		isHidden
+		lineageTag: 9acf051e-2adb-5c33-bb19-aeb972934090
+		summarizeBy: none
+		sourceColumn: feedback_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 190060e9-2e18-5072-8ab6-80b9bcf11e8a
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column submitted_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 21a9e63e-2767-5f13-bb1a-c41c5559044b
+		summarizeBy: none
+		sourceColumn: submitted_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column admission_id
+		dataType: string
+		isHidden
+		lineageTag: 2ab78cf3-10f6-5ce6-b9ae-9019007b974e
+		summarizeBy: none
+		sourceColumn: admission_id
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: 54a3c587-2f3b-515c-a596-d03f946c5f3f
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: bc6666d3-f219-5686-9e10-39304935cec8
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: cb5f5f10-c71d-5ed9-b679-4d1754b6030a
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 41d75beb-5f71-5f8c-9039-e9624f5909a7
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 971c14ff-65c6-512e-a792-f1da4ce70c61
+		summarizeBy: none
+		sourceColumn: rating
+
+	partition 'Fact Feedback' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_feedback", {
+				    {"feedback_id", type text}, {"event_date", type date}, {"submitted_date", type date}, {"admission_id", type text},
+				    {"patient_id", type text}, {"department_id", type text}, {"doctor_id", type text}, {"diagnosis_code", type text}, {"rating", Int64.Type}
+				})
+

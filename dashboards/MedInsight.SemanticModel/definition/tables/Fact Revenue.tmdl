@@ -1,0 +1,92 @@
+table 'Fact Revenue'
+	lineageTag: ae54d72e-13f5-55d8-96ea-e137dd0d90e1
+
+	measure 'Gross Service Charge USD' = IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[gross_service_charge]))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Modeled revenue
+		lineageTag: 2d72afb9-0855-5465-b0c3-c305e3721292
+
+	measure 'Contractual Adjustments USD' = IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[contractual_adjustment]))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Modeled revenue
+		lineageTag: 202b21e6-2956-5883-99e5-994402e340fb
+
+	measure 'Modeled Recognized Revenue USD' = IF(SELECTEDVALUE('Model Status'[revenue_supported], FALSE()), SUM('Fact Revenue'[recognized_revenue]))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Modeled revenue
+		lineageTag: c99672a7-dee9-5ab7-a835-d2adc90cbf9d
+
+	column bill_id
+		dataType: string
+		isHidden
+		lineageTag: f09f8d08-b9d0-525c-b4a1-94c4dd0598fd
+		summarizeBy: none
+		sourceColumn: bill_id
+
+	column event_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 81c74ffb-a1b9-5e92-8999-53c4f216b507
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column patient_id
+		dataType: string
+		isHidden
+		lineageTag: 0a9f2a53-7f33-5d93-8bdc-598126ffb9ea
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column department_id
+		dataType: string
+		isHidden
+		lineageTag: e00e7f40-1fdb-53a4-938e-a7840dec040d
+		summarizeBy: none
+		sourceColumn: department_id
+
+	column doctor_id
+		dataType: string
+		isHidden
+		lineageTag: c949266c-5900-5eae-afa2-f973292d148b
+		summarizeBy: none
+		sourceColumn: doctor_id
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 26e288bd-f63d-59e0-a47d-0a6bc12c45b6
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+	column gross_service_charge
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: aa66c22a-4b5f-590a-a03b-ebc9c322ac90
+		summarizeBy: none
+		sourceColumn: gross_service_charge
+
+	column contractual_adjustment
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 106c5264-f4e5-5c20-986f-1a9adf921c6b
+		summarizeBy: none
+		sourceColumn: contractual_adjustment
+
+	column recognized_revenue
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 4ca3acf3-24a6-58a8-bfe6-d95a951b6e39
+		summarizeBy: none
+		sourceColumn: recognized_revenue
+
+	partition 'Fact Revenue' = m
+		mode: import
+		source =
+				fxMedInsightView("fact_revenue", {
+				    {"bill_id", type text}, {"event_date", type date}, {"patient_id", type text}, {"department_id", type text}, {"doctor_id", type text},
+				    {"diagnosis_code", type text}, {"gross_service_charge", Currency.Type}, {"contractual_adjustment", Currency.Type}, {"recognized_revenue", Currency.Type}
+				})
+

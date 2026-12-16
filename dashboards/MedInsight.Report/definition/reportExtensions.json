@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "Dim Date",
+      "measures": [
+        {
+          "name": "Monthly Admissions Title",
+          "dataType": "Text",
+          "expression": "VAR DepartmentName =\n    IF(\n        HASONEVALUE('Dim Department'[department_name]),\n        SELECTEDVALUE('Dim Department'[department_name]),\n        IF(ISFILTERED('Dim Department'[department_name]), \"Selected departments\", \"All departments\")\n    )\nVAR FirstMonth = MIN('Dim Date'[calendar_date])\nVAR LastMonth = MAX('Dim Date'[calendar_date])\nVAR Period =\n    SWITCH(\n        TRUE(),\n        ISBLANK(FirstMonth), \"No months\",\n        YEAR(FirstMonth) = YEAR(LastMonth) && MONTH(FirstMonth) = MONTH(LastMonth), FORMAT(FirstMonth, \"MMM yyyy\"),\n        FORMAT(FirstMonth, \"MMM yyyy\") & \" to \" & FORMAT(LastMonth, \"MMM yyyy\")\n    )\nRETURN \"Monthly admissions | \" & DepartmentName & \" | \" & Period"
+        }
+      ]
+    }
+  ]
+}
